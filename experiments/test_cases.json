@@ -1,0 +1,2088 @@
+[
+  {
+    "id": "S1",
+    "title": "广州两人一日游",
+    "variant": "balanced",
+    "start": {
+      "place_id": "pazhou",
+      "time": "2026-12-31T09:30"
+    },
+    "end": {
+      "place_id": "pazhou",
+      "latest": "2026-12-31T21:00"
+    },
+    "candidates": [
+      "tower",
+      "bridge",
+      "square",
+      "taotao",
+      "chen",
+      "yongqing",
+      "wenchang",
+      "shamian",
+      "church",
+      "diandude"
+    ],
+    "meal_windows": [
+      [
+        "11:00",
+        "14:00"
+      ],
+      [
+        "17:00",
+        "20:00"
+      ]
+    ],
+    "must": [],
+    "preferences": [
+      "photography",
+      "food"
+    ],
+    "travelers": 2,
+    "slack_min": 0,
+    "places": {
+      "pazhou": {
+        "amap_id": "BV10013860",
+        "name": "琶洲(地铁站)",
+        "lng": 113.3667,
+        "lat": 23.098516,
+        "address": "(在建)28号线;11号线;8号线",
+        "typecode": "150500",
+        "rating": null,
+        "id": "pazhou",
+        "name_query": "琶洲地铁站",
+        "open_hours": {
+          "text": "",
+          "date": "2026-12-31",
+          "matched": [
+            ""
+          ],
+          "windows": [],
+          "status": "unknown",
+          "source": "business.opentime_week"
+        },
+        "category": "home",
+        "stay_min": 0,
+        "utility": 0,
+        "image": {
+          "url": "https://aos-comment.amap.com/BV10013860/comment/content_media_external_file_100012722_1769266139434_33535985.jpg",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "home"
+        ]
+      },
+      "tower": {
+        "amap_id": "B00140WBI1",
+        "name": "广州塔",
+        "lng": 113.324521,
+        "lat": 23.106428,
+        "address": "阅江西路222号",
+        "typecode": "110202|061100",
+        "rating": 4.8,
+        "id": "tower",
+        "name_query": "广州塔",
+        "open_hours": {
+          "text": "周一至周日 09:30-22:30 最晚进入22:00",
+          "date": "2026-12-31",
+          "matched": [
+            "09:30-22:30 最晚进入22:00"
+          ],
+          "windows": [
+            [
+              "09:30",
+              "22:30"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 75,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/d5b56df50d024cbd33e4e1a16f77d419",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "bridge": {
+        "amap_id": "B0HU17BY3I",
+        "name": "海心桥",
+        "lng": 113.31951,
+        "lat": 23.107118,
+        "address": "滨江东路(地铁3号线APM线广州塔站A口步行430米)",
+        "typecode": "110209",
+        "rating": 4.7,
+        "id": "bridge",
+        "name_query": "海心桥",
+        "open_hours": {
+          "text": "周一至周日 07:00-22:00",
+          "date": "2026-12-31",
+          "matched": [
+            "07:00-22:00"
+          ],
+          "windows": [
+            [
+              "07:00",
+              "22:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 35,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/a77e2ac53b3bb95e5bba84e89c7a31ec",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "square": {
+        "amap_id": "B00140WGV9",
+        "name": "花城广场",
+        "lng": 113.324593,
+        "lat": 23.120498,
+        "address": "珠江新城CBD中心区花城大道89号",
+        "typecode": "110105",
+        "rating": 4.8,
+        "id": "square",
+        "name_query": "花城广场",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 45,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/0176207431517bc8db31402bc63cadff",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "taotao": {
+        "amap_id": "B0FFG2O3RL",
+        "name": "陶陶居酒家(正佳广场店)",
+        "lng": 113.327286,
+        "lat": 23.131723,
+        "address": "天河路228号正佳广场6层C059铺",
+        "typecode": "050101",
+        "rating": 4.6,
+        "id": "taotao",
+        "name_query": "陶陶居(正佳广场店)",
+        "open_hours": {
+          "text": "周一至周日 09:00-21:00",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-21:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "21:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "food",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/query_pic?id=st937b1da8-c197-4577-8dbf-b6aa2fa036cd&user=search&operate=original",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "food"
+        ]
+      },
+      "chen": {
+        "amap_id": "B00140H88E",
+        "name": "陈家祠堂",
+        "lng": 113.245158,
+        "lat": 23.126692,
+        "address": "中山七路恩龙里34号(地铁1,8号线陈家祠站D出口步行110米)",
+        "typecode": "110202",
+        "rating": 4.8,
+        "id": "chen",
+        "name_query": "陈家祠",
+        "open_hours": {
+          "text": "周一, 周三至周日 09:00-18:00， 周二 全天关闭（法定节假日除外）",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-18:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/c7d75e7e2eddcfff75643f40e6aa8572",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "sight"
+        ]
+      },
+      "yongqing": {
+        "amap_id": "B0IUPDSJHU",
+        "name": "永庆坊",
+        "lng": 113.237495,
+        "lat": 23.114821,
+        "address": "恩宁路99号",
+        "typecode": "110200",
+        "rating": 4.8,
+        "id": "yongqing",
+        "name_query": "永庆坊",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 50,
+        "utility": 1,
+        "image": {
+          "url": "https://aos-cdn-image.amap.com/sns/ugccomment/c35f6718-0f3b-4469-a7a0-830bee44d9c9.jpg",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "sight"
+        ]
+      },
+      "wenchang": {
+        "amap_id": "B0LDM5EE85",
+        "name": "广州酒家(文昌总店)",
+        "lng": 113.245975,
+        "lat": 23.113775,
+        "address": "文昌南路2号",
+        "typecode": "050000",
+        "rating": 4.7,
+        "id": "wenchang",
+        "name_query": "广州酒家(文昌总店)",
+        "open_hours": {
+          "text": "周一至周日 08:00-14:30,17:00-21:30",
+          "date": "2026-12-31",
+          "matched": [
+            "08:00-14:30,17:00-21:30"
+          ],
+          "windows": [
+            [
+              "08:00",
+              "14:30"
+            ],
+            [
+              "17:00",
+              "21:30"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "food",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/6bd93e44b55596b20000009376812635?type=pic",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "food"
+        ]
+      },
+      "shamian": {
+        "amap_id": "B0FFFAJYVI",
+        "name": "沙面岛",
+        "lng": 113.244707,
+        "lat": 23.106802,
+        "address": "沙面南街52号",
+        "typecode": "110200",
+        "rating": 4.8,
+        "id": "shamian",
+        "name_query": "沙面岛",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/91dcee6b7c96761aab55616e493b7013",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "church": {
+        "amap_id": "B00140UHIZ",
+        "name": "广州圣心大教堂",
+        "lng": 113.260262,
+        "lat": 23.114589,
+        "address": "一德路旧部前56号",
+        "typecode": "110206",
+        "rating": 4.8,
+        "id": "church",
+        "name_query": "圣心大教堂",
+        "open_hours": {
+          "text": "周一 全天关闭；周二至周三 09:00-11:00,15:00-17:00 01-01至12-19 周四至周五 09:00-11:00,15:00-17:00；01-01至12-19 周六 09:00-11:30,13:00-14:30；01-01至12-19 周日 13:00-14:30；12-20至12-20 周四至周日 全天关闭；12-21至12-23 周四至周五 09:00-11:00,15:00-17:00；12-21至12-23 周六 09:00-11:30,13:00-14:30；12-21至12-23 周日 13:00-14:30；12-24至12-27 周四至周日 全天关闭；12-28至12-31 周四至周五 09:00-11:00,15:00-17:00；12-28至12-31 周六 09:00-11:30,13:00-14:30；12-28至12-31 周日 13:00-14:30",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-11:00,15:00-17:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "11:00"
+            ],
+            [
+              "15:00",
+              "17:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 45,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/abe02cda06c0e5c79e58e6a65e44fd87",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "diandude": {
+        "amap_id": "B0IKO565CX",
+        "name": "点都德(星寰店)",
+        "lng": 113.264038,
+        "lat": 23.113551,
+        "address": "侨光西路11号五层(海珠广场地铁站B1口步行230米)",
+        "typecode": "050100",
+        "rating": 4.6,
+        "id": "diandude",
+        "name_query": "点都德(星寰店)",
+        "open_hours": {
+          "text": "周一至周日 08:00-21:00",
+          "date": "2026-12-31",
+          "matched": [
+            "08:00-21:00"
+          ],
+          "windows": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "food",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/62e189e1d7ca3128dacfbe175880bd73",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "food"
+        ]
+      }
+    }
+  },
+  {
+    "id": "S2",
+    "title": "严格返程至广州南站",
+    "variant": "balanced",
+    "start": {
+      "place_id": "pazhou",
+      "time": "2026-12-31T09:30"
+    },
+    "end": {
+      "place_id": "south",
+      "latest": "2026-12-31T17:30"
+    },
+    "candidates": [
+      "tower",
+      "bridge",
+      "square",
+      "taotao",
+      "chen",
+      "yongqing",
+      "wenchang",
+      "shamian",
+      "church",
+      "diandude"
+    ],
+    "meal_windows": [
+      [
+        "11:00",
+        "14:00"
+      ]
+    ],
+    "must": [],
+    "preferences": [
+      "photography",
+      "food"
+    ],
+    "travelers": 2,
+    "slack_min": 0,
+    "places": {
+      "pazhou": {
+        "amap_id": "BV10013860",
+        "name": "琶洲(地铁站)",
+        "lng": 113.3667,
+        "lat": 23.098516,
+        "address": "(在建)28号线;11号线;8号线",
+        "typecode": "150500",
+        "rating": null,
+        "id": "pazhou",
+        "name_query": "琶洲地铁站",
+        "open_hours": {
+          "text": "",
+          "date": "2026-12-31",
+          "matched": [
+            ""
+          ],
+          "windows": [],
+          "status": "unknown",
+          "source": "business.opentime_week"
+        },
+        "category": "home",
+        "stay_min": 0,
+        "utility": 0,
+        "image": {
+          "url": "https://aos-comment.amap.com/BV10013860/comment/content_media_external_file_100012722_1769266139434_33535985.jpg",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "home"
+        ]
+      },
+      "tower": {
+        "amap_id": "B00140WBI1",
+        "name": "广州塔",
+        "lng": 113.324521,
+        "lat": 23.106428,
+        "address": "阅江西路222号",
+        "typecode": "110202|061100",
+        "rating": 4.8,
+        "id": "tower",
+        "name_query": "广州塔",
+        "open_hours": {
+          "text": "周一至周日 09:30-22:30 最晚进入22:00",
+          "date": "2026-12-31",
+          "matched": [
+            "09:30-22:30 最晚进入22:00"
+          ],
+          "windows": [
+            [
+              "09:30",
+              "22:30"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 75,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/d5b56df50d024cbd33e4e1a16f77d419",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "bridge": {
+        "amap_id": "B0HU17BY3I",
+        "name": "海心桥",
+        "lng": 113.31951,
+        "lat": 23.107118,
+        "address": "滨江东路(地铁3号线APM线广州塔站A口步行430米)",
+        "typecode": "110209",
+        "rating": 4.7,
+        "id": "bridge",
+        "name_query": "海心桥",
+        "open_hours": {
+          "text": "周一至周日 07:00-22:00",
+          "date": "2026-12-31",
+          "matched": [
+            "07:00-22:00"
+          ],
+          "windows": [
+            [
+              "07:00",
+              "22:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 35,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/a77e2ac53b3bb95e5bba84e89c7a31ec",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "square": {
+        "amap_id": "B00140WGV9",
+        "name": "花城广场",
+        "lng": 113.324593,
+        "lat": 23.120498,
+        "address": "珠江新城CBD中心区花城大道89号",
+        "typecode": "110105",
+        "rating": 4.8,
+        "id": "square",
+        "name_query": "花城广场",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 45,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/0176207431517bc8db31402bc63cadff",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "taotao": {
+        "amap_id": "B0FFG2O3RL",
+        "name": "陶陶居酒家(正佳广场店)",
+        "lng": 113.327286,
+        "lat": 23.131723,
+        "address": "天河路228号正佳广场6层C059铺",
+        "typecode": "050101",
+        "rating": 4.6,
+        "id": "taotao",
+        "name_query": "陶陶居(正佳广场店)",
+        "open_hours": {
+          "text": "周一至周日 09:00-21:00",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-21:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "21:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "food",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/query_pic?id=st937b1da8-c197-4577-8dbf-b6aa2fa036cd&user=search&operate=original",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "food"
+        ]
+      },
+      "chen": {
+        "amap_id": "B00140H88E",
+        "name": "陈家祠堂",
+        "lng": 113.245158,
+        "lat": 23.126692,
+        "address": "中山七路恩龙里34号(地铁1,8号线陈家祠站D出口步行110米)",
+        "typecode": "110202",
+        "rating": 4.8,
+        "id": "chen",
+        "name_query": "陈家祠",
+        "open_hours": {
+          "text": "周一, 周三至周日 09:00-18:00， 周二 全天关闭（法定节假日除外）",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-18:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/c7d75e7e2eddcfff75643f40e6aa8572",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "sight"
+        ]
+      },
+      "yongqing": {
+        "amap_id": "B0IUPDSJHU",
+        "name": "永庆坊",
+        "lng": 113.237495,
+        "lat": 23.114821,
+        "address": "恩宁路99号",
+        "typecode": "110200",
+        "rating": 4.8,
+        "id": "yongqing",
+        "name_query": "永庆坊",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 50,
+        "utility": 1,
+        "image": {
+          "url": "https://aos-cdn-image.amap.com/sns/ugccomment/c35f6718-0f3b-4469-a7a0-830bee44d9c9.jpg",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "sight"
+        ]
+      },
+      "wenchang": {
+        "amap_id": "B0LDM5EE85",
+        "name": "广州酒家(文昌总店)",
+        "lng": 113.245975,
+        "lat": 23.113775,
+        "address": "文昌南路2号",
+        "typecode": "050000",
+        "rating": 4.7,
+        "id": "wenchang",
+        "name_query": "广州酒家(文昌总店)",
+        "open_hours": {
+          "text": "周一至周日 08:00-14:30,17:00-21:30",
+          "date": "2026-12-31",
+          "matched": [
+            "08:00-14:30,17:00-21:30"
+          ],
+          "windows": [
+            [
+              "08:00",
+              "14:30"
+            ],
+            [
+              "17:00",
+              "21:30"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "food",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/6bd93e44b55596b20000009376812635?type=pic",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "food"
+        ]
+      },
+      "shamian": {
+        "amap_id": "B0FFFAJYVI",
+        "name": "沙面岛",
+        "lng": 113.244707,
+        "lat": 23.106802,
+        "address": "沙面南街52号",
+        "typecode": "110200",
+        "rating": 4.8,
+        "id": "shamian",
+        "name_query": "沙面岛",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/91dcee6b7c96761aab55616e493b7013",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "church": {
+        "amap_id": "B00140UHIZ",
+        "name": "广州圣心大教堂",
+        "lng": 113.260262,
+        "lat": 23.114589,
+        "address": "一德路旧部前56号",
+        "typecode": "110206",
+        "rating": 4.8,
+        "id": "church",
+        "name_query": "圣心大教堂",
+        "open_hours": {
+          "text": "周一 全天关闭；周二至周三 09:00-11:00,15:00-17:00 01-01至12-19 周四至周五 09:00-11:00,15:00-17:00；01-01至12-19 周六 09:00-11:30,13:00-14:30；01-01至12-19 周日 13:00-14:30；12-20至12-20 周四至周日 全天关闭；12-21至12-23 周四至周五 09:00-11:00,15:00-17:00；12-21至12-23 周六 09:00-11:30,13:00-14:30；12-21至12-23 周日 13:00-14:30；12-24至12-27 周四至周日 全天关闭；12-28至12-31 周四至周五 09:00-11:00,15:00-17:00；12-28至12-31 周六 09:00-11:30,13:00-14:30；12-28至12-31 周日 13:00-14:30",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-11:00,15:00-17:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "11:00"
+            ],
+            [
+              "15:00",
+              "17:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 45,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/abe02cda06c0e5c79e58e6a65e44fd87",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "diandude": {
+        "amap_id": "B0IKO565CX",
+        "name": "点都德(星寰店)",
+        "lng": 113.264038,
+        "lat": 23.113551,
+        "address": "侨光西路11号五层(海珠广场地铁站B1口步行230米)",
+        "typecode": "050100",
+        "rating": 4.6,
+        "id": "diandude",
+        "name_query": "点都德(星寰店)",
+        "open_hours": {
+          "text": "周一至周日 08:00-21:00",
+          "date": "2026-12-31",
+          "matched": [
+            "08:00-21:00"
+          ],
+          "windows": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "food",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/62e189e1d7ca3128dacfbe175880bd73",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "food"
+        ]
+      },
+      "south": {
+        "amap_id": "B00140VAP3",
+        "name": "广州南站",
+        "lng": 113.269097,
+        "lat": 22.988344,
+        "address": "石山大道南中15号",
+        "typecode": "150200",
+        "rating": null,
+        "id": "south",
+        "name_query": "广州南站",
+        "open_hours": {
+          "text": "周一至周日 05:30-23:00",
+          "date": "2026-12-31",
+          "matched": [
+            "05:30-23:00"
+          ],
+          "windows": [
+            [
+              "05:30",
+              "23:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "station",
+        "stay_min": 0,
+        "utility": 0,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/42289c629dfcbd840000009349792310?type=pic",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "station"
+        ]
+      }
+    },
+    "departure_ticket": {
+      "from_place_id": "south",
+      "depart": "2026-12-31T18:05",
+      "locked": true,
+      "entry_buffer_min": 35,
+      "source": "user_input",
+      "verified": false,
+      "id": "south_departure",
+      "kind": "rail",
+      "from": "广州南站"
+    }
+  },
+  {
+    "id": "S3",
+    "title": "摄影与限定用餐窗口",
+    "variant": "photo",
+    "start": {
+      "place_id": "pazhou",
+      "time": "2026-12-31T09:30"
+    },
+    "end": {
+      "place_id": "pazhou",
+      "latest": "2026-12-31T21:00"
+    },
+    "candidates": [
+      "tower",
+      "bridge",
+      "square",
+      "taotao",
+      "chen",
+      "yongqing",
+      "wenchang",
+      "shamian",
+      "church",
+      "diandude"
+    ],
+    "meal_windows": [
+      [
+        "11:30",
+        "13:30"
+      ],
+      [
+        "17:30",
+        "19:30"
+      ]
+    ],
+    "must": [],
+    "preferences": [
+      "photography",
+      "food"
+    ],
+    "travelers": 2,
+    "slack_min": 0,
+    "places": {
+      "pazhou": {
+        "amap_id": "BV10013860",
+        "name": "琶洲(地铁站)",
+        "lng": 113.3667,
+        "lat": 23.098516,
+        "address": "(在建)28号线;11号线;8号线",
+        "typecode": "150500",
+        "rating": null,
+        "id": "pazhou",
+        "name_query": "琶洲地铁站",
+        "open_hours": {
+          "text": "",
+          "date": "2026-12-31",
+          "matched": [
+            ""
+          ],
+          "windows": [],
+          "status": "unknown",
+          "source": "business.opentime_week"
+        },
+        "category": "home",
+        "stay_min": 0,
+        "utility": 0,
+        "image": {
+          "url": "https://aos-comment.amap.com/BV10013860/comment/content_media_external_file_100012722_1769266139434_33535985.jpg",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "home"
+        ]
+      },
+      "tower": {
+        "amap_id": "B00140WBI1",
+        "name": "广州塔",
+        "lng": 113.324521,
+        "lat": 23.106428,
+        "address": "阅江西路222号",
+        "typecode": "110202|061100",
+        "rating": 4.8,
+        "id": "tower",
+        "name_query": "广州塔",
+        "open_hours": {
+          "text": "周一至周日 09:30-22:30 最晚进入22:00",
+          "date": "2026-12-31",
+          "matched": [
+            "09:30-22:30 最晚进入22:00"
+          ],
+          "windows": [
+            [
+              "09:30",
+              "22:30"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 75,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/d5b56df50d024cbd33e4e1a16f77d419",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "bridge": {
+        "amap_id": "B0HU17BY3I",
+        "name": "海心桥",
+        "lng": 113.31951,
+        "lat": 23.107118,
+        "address": "滨江东路(地铁3号线APM线广州塔站A口步行430米)",
+        "typecode": "110209",
+        "rating": 4.7,
+        "id": "bridge",
+        "name_query": "海心桥",
+        "open_hours": {
+          "text": "周一至周日 07:00-22:00",
+          "date": "2026-12-31",
+          "matched": [
+            "07:00-22:00"
+          ],
+          "windows": [
+            [
+              "07:00",
+              "22:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 35,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/a77e2ac53b3bb95e5bba84e89c7a31ec",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "square": {
+        "amap_id": "B00140WGV9",
+        "name": "花城广场",
+        "lng": 113.324593,
+        "lat": 23.120498,
+        "address": "珠江新城CBD中心区花城大道89号",
+        "typecode": "110105",
+        "rating": 4.8,
+        "id": "square",
+        "name_query": "花城广场",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 45,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/0176207431517bc8db31402bc63cadff",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "taotao": {
+        "amap_id": "B0FFG2O3RL",
+        "name": "陶陶居酒家(正佳广场店)",
+        "lng": 113.327286,
+        "lat": 23.131723,
+        "address": "天河路228号正佳广场6层C059铺",
+        "typecode": "050101",
+        "rating": 4.6,
+        "id": "taotao",
+        "name_query": "陶陶居(正佳广场店)",
+        "open_hours": {
+          "text": "周一至周日 09:00-21:00",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-21:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "21:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "food",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/query_pic?id=st937b1da8-c197-4577-8dbf-b6aa2fa036cd&user=search&operate=original",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "food"
+        ]
+      },
+      "chen": {
+        "amap_id": "B00140H88E",
+        "name": "陈家祠堂",
+        "lng": 113.245158,
+        "lat": 23.126692,
+        "address": "中山七路恩龙里34号(地铁1,8号线陈家祠站D出口步行110米)",
+        "typecode": "110202",
+        "rating": 4.8,
+        "id": "chen",
+        "name_query": "陈家祠",
+        "open_hours": {
+          "text": "周一, 周三至周日 09:00-18:00， 周二 全天关闭（法定节假日除外）",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-18:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/c7d75e7e2eddcfff75643f40e6aa8572",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "sight"
+        ]
+      },
+      "yongqing": {
+        "amap_id": "B0IUPDSJHU",
+        "name": "永庆坊",
+        "lng": 113.237495,
+        "lat": 23.114821,
+        "address": "恩宁路99号",
+        "typecode": "110200",
+        "rating": 4.8,
+        "id": "yongqing",
+        "name_query": "永庆坊",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 50,
+        "utility": 1,
+        "image": {
+          "url": "https://aos-cdn-image.amap.com/sns/ugccomment/c35f6718-0f3b-4469-a7a0-830bee44d9c9.jpg",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "sight"
+        ]
+      },
+      "wenchang": {
+        "amap_id": "B0LDM5EE85",
+        "name": "广州酒家(文昌总店)",
+        "lng": 113.245975,
+        "lat": 23.113775,
+        "address": "文昌南路2号",
+        "typecode": "050000",
+        "rating": 4.7,
+        "id": "wenchang",
+        "name_query": "广州酒家(文昌总店)",
+        "open_hours": {
+          "text": "周一至周日 08:00-14:30,17:00-21:30",
+          "date": "2026-12-31",
+          "matched": [
+            "08:00-14:30,17:00-21:30"
+          ],
+          "windows": [
+            [
+              "08:00",
+              "14:30"
+            ],
+            [
+              "17:00",
+              "21:30"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "food",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/6bd93e44b55596b20000009376812635?type=pic",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "food"
+        ]
+      },
+      "shamian": {
+        "amap_id": "B0FFFAJYVI",
+        "name": "沙面岛",
+        "lng": 113.244707,
+        "lat": 23.106802,
+        "address": "沙面南街52号",
+        "typecode": "110200",
+        "rating": 4.8,
+        "id": "shamian",
+        "name_query": "沙面岛",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/91dcee6b7c96761aab55616e493b7013",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "church": {
+        "amap_id": "B00140UHIZ",
+        "name": "广州圣心大教堂",
+        "lng": 113.260262,
+        "lat": 23.114589,
+        "address": "一德路旧部前56号",
+        "typecode": "110206",
+        "rating": 4.8,
+        "id": "church",
+        "name_query": "圣心大教堂",
+        "open_hours": {
+          "text": "周一 全天关闭；周二至周三 09:00-11:00,15:00-17:00 01-01至12-19 周四至周五 09:00-11:00,15:00-17:00；01-01至12-19 周六 09:00-11:30,13:00-14:30；01-01至12-19 周日 13:00-14:30；12-20至12-20 周四至周日 全天关闭；12-21至12-23 周四至周五 09:00-11:00,15:00-17:00；12-21至12-23 周六 09:00-11:30,13:00-14:30；12-21至12-23 周日 13:00-14:30；12-24至12-27 周四至周日 全天关闭；12-28至12-31 周四至周五 09:00-11:00,15:00-17:00；12-28至12-31 周六 09:00-11:30,13:00-14:30；12-28至12-31 周日 13:00-14:30",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-11:00,15:00-17:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "11:00"
+            ],
+            [
+              "15:00",
+              "17:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 45,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/abe02cda06c0e5c79e58e6a65e44fd87",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "diandude": {
+        "amap_id": "B0IKO565CX",
+        "name": "点都德(星寰店)",
+        "lng": 113.264038,
+        "lat": 23.113551,
+        "address": "侨光西路11号五层(海珠广场地铁站B1口步行230米)",
+        "typecode": "050100",
+        "rating": 4.6,
+        "id": "diandude",
+        "name_query": "点都德(星寰店)",
+        "open_hours": {
+          "text": "周一至周日 08:00-21:00",
+          "date": "2026-12-31",
+          "matched": [
+            "08:00-21:00"
+          ],
+          "windows": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "food",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/62e189e1d7ca3128dacfbe175880bd73",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "food"
+        ]
+      }
+    }
+  },
+  {
+    "id": "S4",
+    "title": "11:00 延误 60 分钟",
+    "variant": "balanced",
+    "start": {
+      "place_id": "pazhou",
+      "time": "2026-12-31T09:30"
+    },
+    "end": {
+      "place_id": "pazhou",
+      "latest": "2026-12-31T21:00"
+    },
+    "candidates": [
+      "tower",
+      "bridge",
+      "square",
+      "taotao",
+      "chen",
+      "yongqing",
+      "wenchang",
+      "shamian",
+      "church",
+      "diandude"
+    ],
+    "meal_windows": [
+      [
+        "11:00",
+        "14:00"
+      ],
+      [
+        "17:00",
+        "20:00"
+      ]
+    ],
+    "must": [],
+    "preferences": [
+      "photography",
+      "food"
+    ],
+    "travelers": 2,
+    "slack_min": 0,
+    "places": {
+      "pazhou": {
+        "amap_id": "BV10013860",
+        "name": "琶洲(地铁站)",
+        "lng": 113.3667,
+        "lat": 23.098516,
+        "address": "(在建)28号线;11号线;8号线",
+        "typecode": "150500",
+        "rating": null,
+        "id": "pazhou",
+        "name_query": "琶洲地铁站",
+        "open_hours": {
+          "text": "",
+          "date": "2026-12-31",
+          "matched": [
+            ""
+          ],
+          "windows": [],
+          "status": "unknown",
+          "source": "business.opentime_week"
+        },
+        "category": "home",
+        "stay_min": 0,
+        "utility": 0,
+        "image": {
+          "url": "https://aos-comment.amap.com/BV10013860/comment/content_media_external_file_100012722_1769266139434_33535985.jpg",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "home"
+        ]
+      },
+      "tower": {
+        "amap_id": "B00140WBI1",
+        "name": "广州塔",
+        "lng": 113.324521,
+        "lat": 23.106428,
+        "address": "阅江西路222号",
+        "typecode": "110202|061100",
+        "rating": 4.8,
+        "id": "tower",
+        "name_query": "广州塔",
+        "open_hours": {
+          "text": "周一至周日 09:30-22:30 最晚进入22:00",
+          "date": "2026-12-31",
+          "matched": [
+            "09:30-22:30 最晚进入22:00"
+          ],
+          "windows": [
+            [
+              "09:30",
+              "22:30"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 75,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/d5b56df50d024cbd33e4e1a16f77d419",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "bridge": {
+        "amap_id": "B0HU17BY3I",
+        "name": "海心桥",
+        "lng": 113.31951,
+        "lat": 23.107118,
+        "address": "滨江东路(地铁3号线APM线广州塔站A口步行430米)",
+        "typecode": "110209",
+        "rating": 4.7,
+        "id": "bridge",
+        "name_query": "海心桥",
+        "open_hours": {
+          "text": "周一至周日 07:00-22:00",
+          "date": "2026-12-31",
+          "matched": [
+            "07:00-22:00"
+          ],
+          "windows": [
+            [
+              "07:00",
+              "22:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 35,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/a77e2ac53b3bb95e5bba84e89c7a31ec",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "square": {
+        "amap_id": "B00140WGV9",
+        "name": "花城广场",
+        "lng": 113.324593,
+        "lat": 23.120498,
+        "address": "珠江新城CBD中心区花城大道89号",
+        "typecode": "110105",
+        "rating": 4.8,
+        "id": "square",
+        "name_query": "花城广场",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 45,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/0176207431517bc8db31402bc63cadff",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "taotao": {
+        "amap_id": "B0FFG2O3RL",
+        "name": "陶陶居酒家(正佳广场店)",
+        "lng": 113.327286,
+        "lat": 23.131723,
+        "address": "天河路228号正佳广场6层C059铺",
+        "typecode": "050101",
+        "rating": 4.6,
+        "id": "taotao",
+        "name_query": "陶陶居(正佳广场店)",
+        "open_hours": {
+          "text": "周一至周日 09:00-21:00",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-21:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "21:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "food",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/query_pic?id=st937b1da8-c197-4577-8dbf-b6aa2fa036cd&user=search&operate=original",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "food"
+        ]
+      },
+      "chen": {
+        "amap_id": "B00140H88E",
+        "name": "陈家祠堂",
+        "lng": 113.245158,
+        "lat": 23.126692,
+        "address": "中山七路恩龙里34号(地铁1,8号线陈家祠站D出口步行110米)",
+        "typecode": "110202",
+        "rating": 4.8,
+        "id": "chen",
+        "name_query": "陈家祠",
+        "open_hours": {
+          "text": "周一, 周三至周日 09:00-18:00， 周二 全天关闭（法定节假日除外）",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-18:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/c7d75e7e2eddcfff75643f40e6aa8572",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "sight"
+        ]
+      },
+      "yongqing": {
+        "amap_id": "B0IUPDSJHU",
+        "name": "永庆坊",
+        "lng": 113.237495,
+        "lat": 23.114821,
+        "address": "恩宁路99号",
+        "typecode": "110200",
+        "rating": 4.8,
+        "id": "yongqing",
+        "name_query": "永庆坊",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 50,
+        "utility": 1,
+        "image": {
+          "url": "https://aos-cdn-image.amap.com/sns/ugccomment/c35f6718-0f3b-4469-a7a0-830bee44d9c9.jpg",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "sight"
+        ]
+      },
+      "wenchang": {
+        "amap_id": "B0LDM5EE85",
+        "name": "广州酒家(文昌总店)",
+        "lng": 113.245975,
+        "lat": 23.113775,
+        "address": "文昌南路2号",
+        "typecode": "050000",
+        "rating": 4.7,
+        "id": "wenchang",
+        "name_query": "广州酒家(文昌总店)",
+        "open_hours": {
+          "text": "周一至周日 08:00-14:30,17:00-21:30",
+          "date": "2026-12-31",
+          "matched": [
+            "08:00-14:30,17:00-21:30"
+          ],
+          "windows": [
+            [
+              "08:00",
+              "14:30"
+            ],
+            [
+              "17:00",
+              "21:30"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "food",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/6bd93e44b55596b20000009376812635?type=pic",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "food"
+        ]
+      },
+      "shamian": {
+        "amap_id": "B0FFFAJYVI",
+        "name": "沙面岛",
+        "lng": 113.244707,
+        "lat": 23.106802,
+        "address": "沙面南街52号",
+        "typecode": "110200",
+        "rating": 4.8,
+        "id": "shamian",
+        "name_query": "沙面岛",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/91dcee6b7c96761aab55616e493b7013",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "church": {
+        "amap_id": "B00140UHIZ",
+        "name": "广州圣心大教堂",
+        "lng": 113.260262,
+        "lat": 23.114589,
+        "address": "一德路旧部前56号",
+        "typecode": "110206",
+        "rating": 4.8,
+        "id": "church",
+        "name_query": "圣心大教堂",
+        "open_hours": {
+          "text": "周一 全天关闭；周二至周三 09:00-11:00,15:00-17:00 01-01至12-19 周四至周五 09:00-11:00,15:00-17:00；01-01至12-19 周六 09:00-11:30,13:00-14:30；01-01至12-19 周日 13:00-14:30；12-20至12-20 周四至周日 全天关闭；12-21至12-23 周四至周五 09:00-11:00,15:00-17:00；12-21至12-23 周六 09:00-11:30,13:00-14:30；12-21至12-23 周日 13:00-14:30；12-24至12-27 周四至周日 全天关闭；12-28至12-31 周四至周五 09:00-11:00,15:00-17:00；12-28至12-31 周六 09:00-11:30,13:00-14:30；12-28至12-31 周日 13:00-14:30",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-11:00,15:00-17:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "11:00"
+            ],
+            [
+              "15:00",
+              "17:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 45,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/abe02cda06c0e5c79e58e6a65e44fd87",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "diandude": {
+        "amap_id": "B0IKO565CX",
+        "name": "点都德(星寰店)",
+        "lng": 113.264038,
+        "lat": 23.113551,
+        "address": "侨光西路11号五层(海珠广场地铁站B1口步行230米)",
+        "typecode": "050100",
+        "rating": 4.6,
+        "id": "diandude",
+        "name_query": "点都德(星寰店)",
+        "open_hours": {
+          "text": "周一至周日 08:00-21:00",
+          "date": "2026-12-31",
+          "matched": [
+            "08:00-21:00"
+          ],
+          "windows": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "food",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/62e189e1d7ca3128dacfbe175880bd73",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "food"
+        ]
+      }
+    },
+    "base_case": "S1",
+    "base_method": "C",
+    "now": "11:00",
+    "event": {
+      "type": "delay",
+      "minutes": 60
+    },
+    "now_iso": "2026-12-31T11:00"
+  },
+  {
+    "id": "S5",
+    "title": "五小时四个必去点",
+    "variant": "balanced",
+    "start": {
+      "place_id": "pazhou",
+      "time": "2026-12-31T12:00"
+    },
+    "end": {
+      "place_id": "pazhou",
+      "latest": "2026-12-31T17:00"
+    },
+    "candidates": [
+      "tower",
+      "chen",
+      "shamian",
+      "church"
+    ],
+    "meal_windows": [],
+    "must": [
+      "tower",
+      "chen",
+      "shamian",
+      "church"
+    ],
+    "preferences": [
+      "photography",
+      "food"
+    ],
+    "travelers": 2,
+    "slack_min": 0,
+    "places": {
+      "pazhou": {
+        "amap_id": "BV10013860",
+        "name": "琶洲(地铁站)",
+        "lng": 113.3667,
+        "lat": 23.098516,
+        "address": "(在建)28号线;11号线;8号线",
+        "typecode": "150500",
+        "rating": null,
+        "id": "pazhou",
+        "name_query": "琶洲地铁站",
+        "open_hours": {
+          "text": "",
+          "date": "2026-12-31",
+          "matched": [
+            ""
+          ],
+          "windows": [],
+          "status": "unknown",
+          "source": "business.opentime_week"
+        },
+        "category": "home",
+        "stay_min": 0,
+        "utility": 0,
+        "image": {
+          "url": "https://aos-comment.amap.com/BV10013860/comment/content_media_external_file_100012722_1769266139434_33535985.jpg",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "home"
+        ]
+      },
+      "tower": {
+        "amap_id": "B00140WBI1",
+        "name": "广州塔",
+        "lng": 113.324521,
+        "lat": 23.106428,
+        "address": "阅江西路222号",
+        "typecode": "110202|061100",
+        "rating": 4.8,
+        "id": "tower",
+        "name_query": "广州塔",
+        "open_hours": {
+          "text": "周一至周日 09:30-22:30 最晚进入22:00",
+          "date": "2026-12-31",
+          "matched": [
+            "09:30-22:30 最晚进入22:00"
+          ],
+          "windows": [
+            [
+              "09:30",
+              "22:30"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 75,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/d5b56df50d024cbd33e4e1a16f77d419",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "chen": {
+        "amap_id": "B00140H88E",
+        "name": "陈家祠堂",
+        "lng": 113.245158,
+        "lat": 23.126692,
+        "address": "中山七路恩龙里34号(地铁1,8号线陈家祠站D出口步行110米)",
+        "typecode": "110202",
+        "rating": 4.8,
+        "id": "chen",
+        "name_query": "陈家祠",
+        "open_hours": {
+          "text": "周一, 周三至周日 09:00-18:00， 周二 全天关闭（法定节假日除外）",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-18:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/c7d75e7e2eddcfff75643f40e6aa8572",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "sight"
+        ]
+      },
+      "shamian": {
+        "amap_id": "B0FFFAJYVI",
+        "name": "沙面岛",
+        "lng": 113.244707,
+        "lat": 23.106802,
+        "address": "沙面南街52号",
+        "typecode": "110200",
+        "rating": 4.8,
+        "id": "shamian",
+        "name_query": "沙面岛",
+        "open_hours": {
+          "text": "周一至周日 00:00-24:00",
+          "date": "2026-12-31",
+          "matched": [
+            "00:00-24:00"
+          ],
+          "windows": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 60,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/91dcee6b7c96761aab55616e493b7013",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      },
+      "church": {
+        "amap_id": "B00140UHIZ",
+        "name": "广州圣心大教堂",
+        "lng": 113.260262,
+        "lat": 23.114589,
+        "address": "一德路旧部前56号",
+        "typecode": "110206",
+        "rating": 4.8,
+        "id": "church",
+        "name_query": "圣心大教堂",
+        "open_hours": {
+          "text": "周一 全天关闭；周二至周三 09:00-11:00,15:00-17:00 01-01至12-19 周四至周五 09:00-11:00,15:00-17:00；01-01至12-19 周六 09:00-11:30,13:00-14:30；01-01至12-19 周日 13:00-14:30；12-20至12-20 周四至周日 全天关闭；12-21至12-23 周四至周五 09:00-11:00,15:00-17:00；12-21至12-23 周六 09:00-11:30,13:00-14:30；12-21至12-23 周日 13:00-14:30；12-24至12-27 周四至周日 全天关闭；12-28至12-31 周四至周五 09:00-11:00,15:00-17:00；12-28至12-31 周六 09:00-11:30,13:00-14:30；12-28至12-31 周日 13:00-14:30",
+          "date": "2026-12-31",
+          "matched": [
+            "09:00-11:00,15:00-17:00"
+          ],
+          "windows": [
+            [
+              "09:00",
+              "11:00"
+            ],
+            [
+              "15:00",
+              "17:00"
+            ]
+          ],
+          "status": "verified",
+          "source": "business.opentime_week"
+        },
+        "category": "sight",
+        "stay_min": 45,
+        "utility": 1,
+        "image": {
+          "url": "https://store.is.autonavi.com/showpic/abe02cda06c0e5c79e58e6a65e44fd87",
+          "source": "高德 POI 图片",
+          "license": "高德 POI 图片，仅作展示"
+        },
+        "tags": [
+          "photography"
+        ]
+      }
+    }
+  }
+]

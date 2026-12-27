@@ -1,0 +1,59 @@
+{
+  "snapshot": "gz-20261227",
+  "date": "2026-12-31",
+  "city": "广州",
+  "travelers": 2,
+  "preferences": ["photography", "food"],
+  "slack_min": 0,
+  "walk_limit_m": 1200,
+  "transit_city": "020",
+  "transit_depart": "10:00",
+  "fallback_kmh": 25,
+  "model": "claude-sonnet-5-5 (local CLI)",
+  "llm_repeats": 2,
+  "timeout_s": 150,
+  "max_rounds": 3,
+  "poi_fields": ["id", "query", "amap_id", "category", "stay_min", "photography"],
+  "poi_search": [
+    ["pazhou", "琶洲地铁站", "BV10013860", "home", 0, false],
+    ["south", "广州南站", "B00140VAP3", "station", 0, false],
+    ["tower", "广州塔", "B00140WBI1", "sight", 75, true],
+    ["bridge", "海心桥", "B0HU17BY3I", "sight", 35, true],
+    ["square", "花城广场", "B00140WGV9", "sight", 45, true],
+    ["taotao", "陶陶居(正佳广场店)", "B0FFG2O3RL", "food", 60, false],
+    ["chen", "陈家祠", "B00140H88E", "sight", 60, false],
+    ["yongqing", "永庆坊", "B0IUPDSJHU", "sight", 50, false],
+    ["wenchang", "广州酒家(文昌总店)", "B0LDM5EE85", "food", 60, false],
+    ["shamian", "沙面岛", "B0FFFAJYVI", "sight", 60, true],
+    ["church", "圣心大教堂", "B00140UHIZ", "sight", 45, true],
+    ["diandude", "点都德(星寰店)", "B0IKO565CX", "food", 60, false]
+  ],
+  "cases": [
+    {
+      "id": "S1", "title": "广州两人一日游", "variant": "balanced",
+      "start": ["pazhou", "09:30"], "end": ["pazhou", "21:00"],
+      "meal_windows": [["11:00", "14:00"], ["17:00", "20:00"]]
+    },
+    {
+      "id": "S2", "title": "严格返程至广州南站", "variant": "balanced",
+      "start": ["pazhou", "09:30"], "end": ["south", "17:30"],
+      "departure_ticket": {"from_place_id": "south", "depart": "18:05", "locked": true, "entry_buffer_min": 35, "source": "user_input", "verified": false},
+      "meal_windows": [["11:00", "14:00"]]
+    },
+    {
+      "id": "S3", "title": "摄影与限定用餐窗口", "variant": "photo",
+      "start": ["pazhou", "09:30"], "end": ["pazhou", "21:00"],
+      "meal_windows": [["11:30", "13:30"], ["17:30", "19:30"]]
+    },
+    {
+      "id": "S4", "title": "11:00 延误 60 分钟", "base_case": "S1", "base_method": "C",
+      "now": "11:00", "event": {"type": "delay", "minutes": 60}
+    },
+    {
+      "id": "S5", "title": "五小时四个必去点", "variant": "balanced",
+      "start": ["pazhou", "12:00"], "end": ["pazhou", "17:00"],
+      "must": ["tower", "chen", "shamian", "church"],
+      "candidates": ["tower", "chen", "shamian", "church"], "meal_windows": []
+    }
+  ]
+}

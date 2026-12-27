@@ -1,0 +1,780 @@
+{
+  "S1": [
+    {
+      "model": "claude-sonnet-5-5 (local CLI)",
+      "prompt_sha256": "91ae44f63de5a12cbeb0833fef9f11ec029056cd205ec0d59ecdf0679d3a9f33",
+      "replayed": false,
+      "items": [
+        {
+          "id": "tower",
+          "start": "09:48",
+          "end": "10:48",
+          "mode": "transit",
+          "minutes": 18,
+          "walk_m": 600
+        },
+        {
+          "id": "bridge",
+          "start": "10:55",
+          "end": "11:25",
+          "mode": "walking",
+          "minutes": 7,
+          "walk_m": 550
+        },
+        {
+          "id": "square",
+          "start": "11:37",
+          "end": "12:15",
+          "mode": "transit",
+          "minutes": 12,
+          "walk_m": 400
+        },
+        {
+          "id": "taotao",
+          "start": "12:25",
+          "end": "13:25",
+          "mode": "transit",
+          "minutes": 10,
+          "walk_m": 350
+        },
+        {
+          "id": "chen",
+          "start": "13:55",
+          "end": "14:40",
+          "mode": "transit",
+          "minutes": 30,
+          "walk_m": 500
+        },
+        {
+          "id": "shamian",
+          "start": "14:58",
+          "end": "15:40",
+          "mode": "transit",
+          "minutes": 18,
+          "walk_m": 500
+        },
+        {
+          "id": "church",
+          "start": "15:54",
+          "end": "16:42",
+          "mode": "transit",
+          "minutes": 14,
+          "walk_m": 450
+        },
+        {
+          "id": "diandude",
+          "start": "17:00",
+          "end": "18:00",
+          "mode": "walking",
+          "minutes": 8,
+          "walk_m": 450
+        },
+        {
+          "id": "yongqing",
+          "start": "18:15",
+          "end": "19:00",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 400
+        },
+        {
+          "id": "pazhou",
+          "start": "19:50",
+          "end": "19:50",
+          "mode": "transit",
+          "minutes": 50,
+          "walk_m": 500
+        }
+      ],
+      "source": "llm",
+      "elapsed_ms": 39710.261,
+      "prefix_length": 1
+    },
+    {
+      "sampled_at": "2026-12-27T18:30:32+08:00",
+      "model": "claude-sonnet-5-5 (local CLI)",
+      "prompt_sha256": "91ae44f63de5a12cbeb0833fef9f11ec029056cd205ec0d59ecdf0679d3a9f33",
+      "replayed": false,
+      "items": [
+        {
+          "id": "tower",
+          "start": "09:52",
+          "end": "11:02",
+          "mode": "transit",
+          "minutes": 22,
+          "walk_m": 600
+        },
+        {
+          "id": "bridge",
+          "start": "11:10",
+          "end": "11:45",
+          "mode": "walking",
+          "minutes": 8,
+          "walk_m": 520
+        },
+        {
+          "id": "square",
+          "start": "12:00",
+          "end": "12:40",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 500
+        },
+        {
+          "id": "taotao",
+          "start": "12:52",
+          "end": "13:52",
+          "mode": "transit",
+          "minutes": 12,
+          "walk_m": 500
+        },
+        {
+          "id": "chen",
+          "start": "14:27",
+          "end": "15:17",
+          "mode": "transit",
+          "minutes": 35,
+          "walk_m": 600
+        },
+        {
+          "id": "church",
+          "start": "15:32",
+          "end": "16:12",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 700
+        },
+        {
+          "id": "shamian",
+          "start": "16:27",
+          "end": "17:12",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 700
+        },
+        {
+          "id": "yongqing",
+          "start": "17:24",
+          "end": "18:04",
+          "mode": "transit",
+          "minutes": 12,
+          "walk_m": 600
+        },
+        {
+          "id": "wenchang",
+          "start": "18:19",
+          "end": "19:19",
+          "mode": "walking",
+          "minutes": 15,
+          "walk_m": 1100
+        },
+        {
+          "id": "pazhou",
+          "start": "19:54",
+          "end": "19:54",
+          "mode": "transit",
+          "minutes": 35,
+          "walk_m": 500
+        }
+      ],
+      "source": "llm",
+      "elapsed_ms": 37133.643,
+      "prefix_length": 1
+    }
+  ],
+  "S2": [
+    {
+      "model": "claude-sonnet-5-5 (local CLI)",
+      "prompt_sha256": "149a651c28577618af60503ec7c9716ac9d9e552eac35b1b684970d57b002039",
+      "replayed": false,
+      "items": [
+        {
+          "id": "tower",
+          "start": "09:50",
+          "end": "10:50",
+          "mode": "transit",
+          "minutes": 20,
+          "walk_m": 700
+        },
+        {
+          "id": "bridge",
+          "start": "10:59",
+          "end": "11:24",
+          "mode": "walking",
+          "minutes": 9,
+          "walk_m": 650
+        },
+        {
+          "id": "square",
+          "start": "11:39",
+          "end": "12:11",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 600
+        },
+        {
+          "id": "taotao",
+          "start": "12:21",
+          "end": "13:06",
+          "mode": "transit",
+          "minutes": 10,
+          "walk_m": 700
+        },
+        {
+          "id": "chen",
+          "start": "13:43",
+          "end": "14:30",
+          "mode": "transit",
+          "minutes": 37,
+          "walk_m": 800
+        },
+        {
+          "id": "shamian",
+          "start": "14:45",
+          "end": "15:30",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 700
+        },
+        {
+          "id": "church",
+          "start": "15:45",
+          "end": "16:20",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 700
+        },
+        {
+          "id": "south",
+          "start": "17:00",
+          "end": "17:00",
+          "mode": "transit",
+          "minutes": 40,
+          "walk_m": 600
+        }
+      ],
+      "source": "llm",
+      "elapsed_ms": 51599.488,
+      "prefix_length": 1
+    },
+    {
+      "sampled_at": "2026-12-27T18:31:09+08:00",
+      "model": "claude-sonnet-5-5 (local CLI)",
+      "prompt_sha256": "149a651c28577618af60503ec7c9716ac9d9e552eac35b1b684970d57b002039",
+      "replayed": false,
+      "items": [
+        {
+          "id": "bridge",
+          "start": "09:52",
+          "end": "10:22",
+          "mode": "transit",
+          "minutes": 22,
+          "walk_m": 700
+        },
+        {
+          "id": "tower",
+          "start": "10:31",
+          "end": "11:26",
+          "mode": "walking",
+          "minutes": 9,
+          "walk_m": 650
+        },
+        {
+          "id": "wenchang",
+          "start": "11:54",
+          "end": "12:49",
+          "mode": "transit",
+          "minutes": 28,
+          "walk_m": 800
+        },
+        {
+          "id": "shamian",
+          "start": "13:02",
+          "end": "13:47",
+          "mode": "walking",
+          "minutes": 13,
+          "walk_m": 1000
+        },
+        {
+          "id": "chen",
+          "start": "14:02",
+          "end": "14:47",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 600
+        },
+        {
+          "id": "church",
+          "start": "15:02",
+          "end": "15:42",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 600
+        },
+        {
+          "id": "yongqing",
+          "start": "15:57",
+          "end": "16:32",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 600
+        },
+        {
+          "id": "south",
+          "start": "17:12",
+          "end": "17:12",
+          "mode": "transit",
+          "minutes": 40,
+          "walk_m": 700
+        }
+      ],
+      "source": "llm",
+      "elapsed_ms": 56273.857,
+      "prefix_length": 1
+    }
+  ],
+  "S3": [
+    {
+      "model": "claude-sonnet-5-5 (local CLI)",
+      "prompt_sha256": "0490b378dce9d6b5d9c224362099d3d321511fa43d9d70d4560d0ca44094ab26",
+      "replayed": false,
+      "items": [
+        {
+          "id": "tower",
+          "start": "09:55",
+          "end": "10:48",
+          "mode": "transit",
+          "minutes": 25,
+          "walk_m": 700
+        },
+        {
+          "id": "bridge",
+          "start": "10:55",
+          "end": "11:25",
+          "mode": "walking",
+          "minutes": 7,
+          "walk_m": 520
+        },
+        {
+          "id": "taotao",
+          "start": "11:43",
+          "end": "12:38",
+          "mode": "transit",
+          "minutes": 18,
+          "walk_m": 700
+        },
+        {
+          "id": "square",
+          "start": "12:48",
+          "end": "13:30",
+          "mode": "transit",
+          "minutes": 10,
+          "walk_m": 500
+        },
+        {
+          "id": "chen",
+          "start": "14:10",
+          "end": "15:05",
+          "mode": "transit",
+          "minutes": 40,
+          "walk_m": 800
+        },
+        {
+          "id": "church",
+          "start": "15:20",
+          "end": "16:05",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 600
+        },
+        {
+          "id": "shamian",
+          "start": "16:20",
+          "end": "17:19",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 600
+        },
+        {
+          "id": "wenchang",
+          "start": "17:30",
+          "end": "18:30",
+          "mode": "walking",
+          "minutes": 11,
+          "walk_m": 800
+        },
+        {
+          "id": "yongqing",
+          "start": "18:44",
+          "end": "19:34",
+          "mode": "walking",
+          "minutes": 14,
+          "walk_m": 930
+        },
+        {
+          "id": "pazhou",
+          "start": "20:39",
+          "end": "20:39",
+          "mode": "transit",
+          "minutes": 65,
+          "walk_m": 800
+        }
+      ],
+      "source": "llm",
+      "elapsed_ms": 36982.903,
+      "prefix_length": 1
+    },
+    {
+      "sampled_at": "2026-12-27T18:32:39+08:00",
+      "model": "claude-sonnet-5-5 (local CLI)",
+      "prompt_sha256": "0490b378dce9d6b5d9c224362099d3d321511fa43d9d70d4560d0ca44094ab26",
+      "replayed": false,
+      "items": [
+        {
+          "id": "tower",
+          "start": "09:55",
+          "end": "10:50",
+          "mode": "transit",
+          "minutes": 25,
+          "walk_m": 800
+        },
+        {
+          "id": "bridge",
+          "start": "10:58",
+          "end": "11:28",
+          "mode": "walking",
+          "minutes": 8,
+          "walk_m": 550
+        },
+        {
+          "id": "taotao",
+          "start": "11:43",
+          "end": "12:43",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 500
+        },
+        {
+          "id": "square",
+          "start": "12:53",
+          "end": "13:38",
+          "mode": "transit",
+          "minutes": 10,
+          "walk_m": 400
+        },
+        {
+          "id": "yongqing",
+          "start": "14:18",
+          "end": "14:58",
+          "mode": "transit",
+          "minutes": 40,
+          "walk_m": 600
+        },
+        {
+          "id": "shamian",
+          "start": "15:08",
+          "end": "15:53",
+          "mode": "transit",
+          "minutes": 10,
+          "walk_m": 500
+        },
+        {
+          "id": "church",
+          "start": "16:08",
+          "end": "16:53",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 500
+        },
+        {
+          "id": "chen",
+          "start": "17:11",
+          "end": "17:53",
+          "mode": "transit",
+          "minutes": 18,
+          "walk_m": 500
+        },
+        {
+          "id": "diandude",
+          "start": "18:13",
+          "end": "19:13",
+          "mode": "transit",
+          "minutes": 20,
+          "walk_m": 600
+        },
+        {
+          "id": "pazhou",
+          "start": "19:58",
+          "end": "19:58",
+          "mode": "transit",
+          "minutes": 45,
+          "walk_m": 700
+        }
+      ],
+      "source": "llm",
+      "elapsed_ms": 33253.968,
+      "prefix_length": 1,
+      "retries": [
+        {
+          "sampled_at": "2026-12-27T18:32:05+08:00",
+          "failure": "LLM_EXIT_1",
+          "elapsed_ms": 9835.056
+        }
+      ]
+    }
+  ],
+  "S4": [
+    {
+      "model": "claude-sonnet-5-5 (local CLI)",
+      "prompt_sha256": "3165990b4de45c284aab9479f09c78e7924d23990fc9b5343296c41d91dbd238",
+      "replayed": false,
+      "items": [
+        {
+          "id": "taotao",
+          "start": "12:25",
+          "end": "13:25",
+          "mode": "transit",
+          "minutes": 25,
+          "walk_m": 600
+        },
+        {
+          "id": "square",
+          "start": "13:40",
+          "end": "14:25",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 500
+        },
+        {
+          "id": "chen",
+          "start": "15:05",
+          "end": "15:50",
+          "mode": "transit",
+          "minutes": 40,
+          "walk_m": 800
+        },
+        {
+          "id": "church",
+          "start": "16:08",
+          "end": "16:53",
+          "mode": "transit",
+          "minutes": 18,
+          "walk_m": 600
+        },
+        {
+          "id": "diandude",
+          "start": "17:02",
+          "end": "18:02",
+          "mode": "walking",
+          "minutes": 9,
+          "walk_m": 650
+        },
+        {
+          "id": "shamian",
+          "start": "18:24",
+          "end": "19:06",
+          "mode": "transit",
+          "minutes": 22,
+          "walk_m": 700
+        },
+        {
+          "id": "yongqing",
+          "start": "19:19",
+          "end": "19:55",
+          "mode": "transit",
+          "minutes": 13,
+          "walk_m": 500
+        },
+        {
+          "id": "pazhou",
+          "start": "20:47",
+          "end": "20:47",
+          "mode": "transit",
+          "minutes": 52,
+          "walk_m": 900
+        }
+      ],
+      "source": "llm",
+      "elapsed_ms": 46176.298,
+      "prefix_length": 4
+    },
+    {
+      "sampled_at": "2026-12-27T18:33:12+08:00",
+      "model": "claude-sonnet-5-5 (local CLI)",
+      "prompt_sha256": "3165990b4de45c284aab9479f09c78e7924d23990fc9b5343296c41d91dbd238",
+      "replayed": false,
+      "items": [
+        {
+          "id": "square",
+          "start": "12:15",
+          "end": "13:00",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 500
+        },
+        {
+          "id": "taotao",
+          "start": "13:10",
+          "end": "14:00",
+          "mode": "transit",
+          "minutes": 10,
+          "walk_m": 400
+        },
+        {
+          "id": "chen",
+          "start": "14:35",
+          "end": "15:35",
+          "mode": "transit",
+          "minutes": 35,
+          "walk_m": 800
+        },
+        {
+          "id": "church",
+          "start": "15:50",
+          "end": "16:35",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 500
+        },
+        {
+          "id": "yongqing",
+          "start": "16:55",
+          "end": "17:45",
+          "mode": "transit",
+          "minutes": 20,
+          "walk_m": 600
+        },
+        {
+          "id": "wenchang",
+          "start": "17:55",
+          "end": "18:55",
+          "mode": "transit",
+          "minutes": 10,
+          "walk_m": 500
+        },
+        {
+          "id": "shamian",
+          "start": "19:07",
+          "end": "19:57",
+          "mode": "walking",
+          "minutes": 12,
+          "walk_m": 900
+        },
+        {
+          "id": "pazhou",
+          "start": "20:47",
+          "end": "20:47",
+          "mode": "transit",
+          "minutes": 50,
+          "walk_m": 700
+        }
+      ],
+      "source": "llm",
+      "elapsed_ms": 27165.75,
+      "prefix_length": 4
+    }
+  ],
+  "S5": [
+    {
+      "model": "claude-sonnet-5-5 (local CLI)",
+      "prompt_sha256": "53d8a8afebb6c9ef1709a65c73ea41c934e74f3cedf5880bb01fb80b00e46e07",
+      "replayed": false,
+      "items": [
+        {
+          "id": "tower",
+          "start": "12:20",
+          "end": "13:13",
+          "mode": "transit",
+          "minutes": 20,
+          "walk_m": 700
+        },
+        {
+          "id": "shamian",
+          "start": "13:43",
+          "end": "14:25",
+          "mode": "transit",
+          "minutes": 30,
+          "walk_m": 800
+        },
+        {
+          "id": "chen",
+          "start": "14:40",
+          "end": "15:22",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 600
+        },
+        {
+          "id": "church",
+          "start": "15:37",
+          "end": "16:12",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 700
+        },
+        {
+          "id": "pazhou",
+          "start": "16:52",
+          "end": "16:52",
+          "mode": "transit",
+          "minutes": 40,
+          "walk_m": 800
+        }
+      ],
+      "source": "llm",
+      "elapsed_ms": 21821.283,
+      "prefix_length": 1
+    },
+    {
+      "sampled_at": "2026-12-27T18:33:39+08:00",
+      "model": "claude-sonnet-5-5 (local CLI)",
+      "prompt_sha256": "53d8a8afebb6c9ef1709a65c73ea41c934e74f3cedf5880bb01fb80b00e46e07",
+      "replayed": false,
+      "items": [
+        {
+          "id": "tower",
+          "start": "12:20",
+          "end": "13:13",
+          "mode": "transit",
+          "minutes": 20,
+          "walk_m": 500
+        },
+        {
+          "id": "shamian",
+          "start": "13:48",
+          "end": "14:30",
+          "mode": "transit",
+          "minutes": 35,
+          "walk_m": 700
+        },
+        {
+          "id": "chen",
+          "start": "14:45",
+          "end": "15:27",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 600
+        },
+        {
+          "id": "church",
+          "start": "15:42",
+          "end": "16:14",
+          "mode": "transit",
+          "minutes": 15,
+          "walk_m": 600
+        },
+        {
+          "id": "pazhou",
+          "start": "16:54",
+          "end": "16:54",
+          "mode": "transit",
+          "minutes": 40,
+          "walk_m": 700
+        }
+      ],
+      "source": "llm",
+      "elapsed_ms": 20683.092,
+      "prefix_length": 1
+    }
+  ]
+}
