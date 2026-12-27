@@ -2,7 +2,7 @@
 import { api } from './api.js';
 
 export const MODE_COLORS = {
-  walking: '#5B8C5A', transit: '#2F6DA8', driving: '#C07A2C', railway: '#3A3A3A', ferry: '#4A9BA6',
+  walking: '#1F3FA8', transit: '#1F3FA8', driving: '#1F3FA8', railway: '#13211B', ferry: '#1F3FA8',
 };
 
 let loader;
@@ -29,10 +29,23 @@ const validPoint = (p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.is
 export async function createMap(el, { onSelect } = {}) {
   const AMap = await loadAMap();
   const map = new AMap.Map(el, { zoom: 12, viewMode: '2D', mapStyle: 'amap://styles/whitesmoke' });
+  let dot = null;
   let markers = new Map();
   let all = [];
 
   return {
+    setDot(lnglat) {
+      if (!lnglat) {
+        if (dot) map.remove(dot);
+        dot = null;
+      } else if (dot) {
+        dot.setPosition(lnglat);
+      } else {
+        dot = new AMap.Marker({ position: lnglat, anchor: 'center', zIndex: 999,
+          content: '<div class="playback-dot"></div>' });
+        map.add(dot);
+      }
+    },
     render(stops, legs) {
       map.clearMap();
       markers = new Map();
@@ -44,9 +57,9 @@ export async function createMap(el, { onSelect } = {}) {
         overlays.push(new AMap.Polyline({
           path,
           strokeColor: MODE_COLORS[leg.mode] ?? '#777',
-          strokeWeight: 5,
+           strokeWeight: leg.mode === 'walking' ? 2 : leg.mode === 'railway' ? 4 : 5,
           strokeOpacity: 0.85,
-          strokeStyle: leg.source === 'estimate' || leg.schematic ? 'dashed' : 'solid',
+           strokeStyle: leg.source === 'estimate' || leg.schematic || leg.mode === 'railway' ? 'dashed' : 'solid',
           lineJoin: 'round',
           lineCap: 'round',
         }));

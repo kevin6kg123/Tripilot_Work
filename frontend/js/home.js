@@ -1,6 +1,8 @@
 // 首页与生成过程页。
 import { api } from './api.js';
-import { h, toast, elapsed } from './util.js';
+import { h, hhmm, toast, elapsed } from './util.js';
+import { itemName } from './plan.js';
+import { renderDiagram } from './diagram.js';
 
 const SAMPLES = [
   ['广州一日 · 摄影美食', '明天两个人从琶洲出发，在广州玩一天。喜欢摄影和美食，想慢慢逛，一定要去沙面，不去广州塔。预算 600 元，晚上 9 点前回到琶洲。'],
@@ -17,26 +19,6 @@ const ABILITIES = [
 ];
 
 // 静态样例：时刻与数字取自一次真实生成的广州一日行程（2026-12-28），路线图形是抽象示意。
-const SHOWCASE = `
-  <figcaption><span class="tag demo">样例行程</span><strong>广州 · 两人一日 · 摄影与美食</strong></figcaption>
-  <svg viewBox="0 0 440 150" role="img" aria-label="抽象路线示意，不是地图">
-    <path class="walk" d="M150 38C166 30 178 34 190 44"/>
-    <path class="ride" d="M404 112C330 124 236 96 150 38M190 44C186 70 168 78 146 82M146 82C116 84 96 92 78 104M42 124C150 152 300 146 404 112"/>
-    <path class="walk" d="M78 104C64 108 52 114 42 124"/>
-    <g class="stop"><circle cx="150" cy="38" r="6"/><circle cx="190" cy="44" r="6"/><circle cx="146" cy="82" r="6"/><circle cx="78" cy="104" r="6"/><circle cx="42" cy="124" r="6"/></g>
-    <circle class="base" cx="404" cy="112" r="8"/>
-    <text x="404" y="94" text-anchor="middle">琶洲</text><text x="150" y="24" text-anchor="middle">云台花园</text>
-    <text x="160" y="88">越秀公园</text><text x="42" y="146" text-anchor="middle">沙面</text>
-  </svg>
-  <ol>
-    <li><time>09:00</time><strong>琶洲出发</strong><span>地铁 58 分钟</span></li>
-    <li><time>09:58</time><strong>云台花园</strong><span>步行 6 分钟</span></li>
-    <li><time>11:30</time><strong>午餐</strong><span>地铁 44 分钟</span></li>
-    <li class="gap"><time>17:09</time><strong>沙面岛</strong><span>停留约 1 小时</span></li>
-    <li><time>20:00</time><strong>回到琶洲</strong><span>比最晚时间早 1 小时</span></li>
-  </ol>
-  <dl><div><dt>站点</dt><dd>7 个</dd></div><div><dt>路上</dt><dd>4 小时</dd></div><div><dt>返程余量</dt><dd>60 分钟</dd></div></dl>
-  <p>先留够回家的时间，再决定今天去几个地方。</p>`;
 const PREFS = [
   ['photography', '摄影'], ['food', '美食'], ['citywalk', '城市漫步'], ['history', '历史'], ['museum', '博物馆'],
   ['nature', '自然'], ['nightview', '夜景'], ['shopping', '购物'], ['couple', '情侣'], ['family', '亲子'], ['christmas', '圣诞'],
@@ -115,7 +97,22 @@ export async function renderHome(root, _param, signal) {
 
   const examples = h('section', { class: 'examples', hidden: true });
   const showcase = h('figure', { class: 'showcase' });
-  showcase.innerHTML = SHOWCASE; // 固定文案，不含外部输入
+  const sampleDiagram = h('div', { class: 'diagram home-diagram' });
+  showcase.append(h('figcaption', {}, h('span', { class: 'tag demo' }, '样例行程'), h('strong', {}, '广州 · 一日游')), sampleDiagram);
+  api.trip('demo-guangzhou-1day').then((plan) => {
+    if (signal.aborted) return;
+    const items = plan.days[0].items;
+    const list = h('ol');
+    items.forEach((it, i) => {
+      const stay = Math.round((Date.parse(it.end) - Date.parse(it.start)) / 60000);
+      list.append(h('li', {}, h('time', {}, hhmm(it.start)), h('strong', {}, itemName(plan, it)),
+        h('span', {}, it.kind === 'home' ? (i ? '到家' : '出发') : `停留 ${stay} 分钟`)));
+    });
+    showcase.append(list, h('p', {}, `最晚 ${hhmm(plan.request.latest_home)} 到家 · 返程余量 ${plan.metrics.return_slack_min} 分钟`));
+    const resize = new ResizeObserver(() => renderDiagram(sampleDiagram, plan));
+    resize.observe(sampleDiagram);
+    signal.addEventListener('abort', () => resize.disconnect(), { once: true });
+  }).catch(() => { sampleDiagram.textContent = '样例行程暂时无法加载'; });
   const samples = h('div', { class: 'samples', role: 'group', 'aria-label': '示例需求' }, h('span', {}, '试试'),
     SAMPLES.map(([label, need]) => h('button', {
       type: 'button', class: 'link', onclick: () => { text.value = need; text.focus(); },

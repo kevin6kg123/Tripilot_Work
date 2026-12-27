@@ -4,7 +4,7 @@ import { h, hhmm, toast, navUrl, logText, minutesBetween, duration, store } from
 import { guideButton } from './guide.js';
 import { openCheckin, saveCheckin } from './checkin.js';
 import {
-  KIND_LABEL, allItems, placeOf, itemKey, isEditable, itemName, ticketOf, tripNow, photoBlock, photoTips, legLine, demoBadge,
+  KIND_LABEL, allItems, placeOf, itemKey, isEditable, itemName, ticketOf, tripNow, photoBlock, photoTips, legLine, demoBadge, returnTicket,
 } from './plan.js';
 
 export async function renderGo(root, tripId, signal) {
@@ -112,7 +112,8 @@ export async function renderGo(root, tripId, signal) {
         h('button', {
           type: 'button', class: 'btn', disabled: !editable,
           onclick: () => send({ type: 'extend', item_id: it.id, minutes: 15 }, it.start),
-        }, '多玩 15 分钟'))));
+        }, '多玩 15 分钟'),
+        returnTicket(trip))));
   }
 
   draw();

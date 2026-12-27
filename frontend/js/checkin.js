@@ -2,6 +2,7 @@
 import { api } from './api.js';
 import { h, hhmm, toast, store, localNow, minutesBetween, duration, openDialog } from './util.js';
 import { allItems, itemKey, itemName, demoBadge } from './plan.js';
+import { dayTrack, minuteOf, clock } from './playback.js';
 
 const recordsKey = (tripId) => `tripilot.checkins.${tripId}`;
 export function records(tripId) {
@@ -167,6 +168,73 @@ function wrap(ctx, text, width) {
   return lines;
 }
 
+// 长图里的运行图：细线是计划，粗线按当天的打卡时刻连接。没有当天打卡的日子不画。
+function dayCharts(trip) {
+  const saved = records(trip.trip_id);
+  const home = trip.request?.home ?? trip.places?.p_home;
+  const far = (id) => {
+    const p = trip.places?.[id];
+    return p && home ? Math.hypot((p.lng - home.lng) * Math.cos((home.lat * Math.PI) / 180), p.lat - home.lat) : 0;
+  };
+  return (trip.days ?? []).map((day) => {
+    const plan = dayTrack(trip, day);
+    const actual = (day.items ?? [])
+      .map((it) => ({ place: it.to_place_id ?? it.ticket?.to_place_id ?? it.place_id, at: saved[itemKey(it)]?.done_at }))
+      .filter((p) => p.place && p.at?.startsWith(day.date))
+      .map((p) => ({ place: p.place, t: minuteOf(day.date, p.at) }))
+      .sort((a, b) => a.t - b.t);
+    if (!plan.length || !actual.length) return null;
+    const rows = [...new Set([...plan.flatMap((x) => [x.from, x.to]), ...actual.map((p) => p.place)])].sort((a, b) => far(b) - far(a));
+    const latest = trip.request?.latest_home;
+    const deadline = latest?.startsWith(day.date) ? minuteOf(day.date, latest) : null;
+    const ends = plan.map((x) => (x.item.kind === 'hotel' && x.type === 'stay' ? x.t0 + 30 : x.t1));
+    const t0 = Math.floor(Math.min(plan[0].t0, actual[0].t) / 60) * 60;
+    const t1 = Math.ceil((Math.max(...ends, actual.at(-1).t, deadline ?? 0) + 10) / 60) * 60;
+    return { date: day.date, plan, actual, rows, deadline, t0, t1, height: 34 + rows.length * 26 + 44 };
+  }).filter(Boolean);
+}
+
+function drawChart(ctx, trip, c, top, W, { color, sans }) {
+  const left = 190;
+  const right = W - 40;
+  const y0 = top + 34;
+  const y1 = y0 + c.rows.length * 26;
+  const X = (t) => left + ((Math.min(t, c.t1) - c.t0) / (c.t1 - c.t0)) * (right - left);
+  const Y = (id) => y0 + (c.rows.indexOf(id) + 0.5) * 26;
+  const line = (pts, stroke, width) => {
+    ctx.beginPath();
+    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  };
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.font = sans(16);
+  ctx.textAlign = 'center';
+  for (let t = c.t0; t <= c.t1; t += 60) {
+    line([[X(t), y0], [X(t), y1]], color('line'), 1);
+    ctx.fillStyle = color('muted');
+    if ((t / 60) % 3 === 0 && t < c.t1) ctx.fillText(clock(t), X(t), top + 8);
+  }
+  ctx.textAlign = 'left';
+  for (const id of c.rows) {
+    line([[left, Y(id)], [right, Y(id)]], color('line'), 1);
+    const name = trip.places?.[id]?.name ?? '未命名';
+    ctx.fillStyle = color('ink');
+    ctx.fillText(name.length > 8 ? `${name.slice(0, 7)}…` : name, 40, Y(id) - 9);
+  }
+  if (c.deadline != null) line([[X(c.deadline), y0 - 4], [X(c.deadline), y1]], color('fail'), 3);
+  line(c.plan.flatMap((x) => [[X(x.t0), Y(x.from)], [X(x.t1), Y(x.to)]]), color('muted'), 2);
+  const dots = c.actual.map((p) => [X(p.t), Y(p.place)]);
+  line(dots, color('teal'), 5);
+  ctx.fillStyle = color('teal');
+  for (const [x, y] of dots) { ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); }
+  ctx.fillStyle = color('muted');
+  ctx.fillText(`${c.date.slice(5).replace('-', '/')}　细线是计划，粗线按打卡时刻连接，站间走法没有记录`, 40, y1 + 12);
+  ctx.restore();
+}
+
 async function exportImage(trip, stops) {
   await document.fonts?.ready;
   const W = 750;
@@ -186,6 +254,11 @@ async function exportImage(trip, stops) {
   const title = wrap(ctx, trip.title, W - 80);
   const titleY = y;
   y += title.length * 50 + 74;
+  const charts = dayCharts(trip).map((c) => {
+    const at = y;
+    y += c.height + 16;
+    return { c, at };
+  });
   for (const s of stops) {
     const b = { s, y };
     ctx.font = serif(26);
@@ -227,6 +300,7 @@ async function exportImage(trip, stops) {
   ctx.fillStyle = color('muted');
   ctx.font = sans(21);
   ctx.fillText(`完成 ${sum.done} / ${sum.total} 站　总耗时：${sum.spent}`, 40, titleY + title.length * 50 + 8);
+  for (const { c, at } of charts) drawChart(ctx, trip, c, at, W, { color, sans });
   if (blocks.length) {
     ctx.fillStyle = color('line');
     ctx.fillRect(49, blocks[0].y + 16, 2, blocks.at(-1).y - blocks[0].y);

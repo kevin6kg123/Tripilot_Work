@@ -1,6 +1,6 @@
 // TripPlan 的读取与展示辅助，多个页面共用。
 import { api } from './api.js';
-import { h, duration, distance, money, localNow } from './util.js';
+import { h, hhmm, duration, distance, money, localNow } from './util.js';
 
 export const MODE_LABEL = { walking: '步行', transit: '公共交通', driving: '驾车', railway: '铁路', ferry: '轮渡' };
 export const KIND_LABEL = {
@@ -49,6 +49,22 @@ export function icon(name, label) {
 }
 
 export const allItems = (plan) => (plan.days ?? []).flatMap((d) => d.items ?? []);
+
+export function returnTicket(plan, delta = 0) {
+  const arrival = allItems(plan).filter(it => it.kind === 'home').at(-1);
+  const time = arrival?.start ?? arrival?.end;
+  const latest = plan.request?.latest_home;
+  const margin = plan.metrics?.return_slack_min;
+  if (!latest || !time || !Number.isFinite(margin)) return null;
+  const slack = Math.round(margin - delta);
+  const expected = delta
+    ? new Date(Date.parse(time.slice(0, 16) + 'Z') + delta * 60000).toISOString().slice(11, 16)
+    : hhmm(time);
+  return h('aside', { class: `return-ticket${slack < 20 ? ' is-tight' : ''}`, 'aria-label': '回家余量' },
+    h('strong', {}, `最晚到家 ${hhmm(latest)}`), h('span', {}, `预计 ${expected} · 余 ${slack} 分`),
+    h('div', { class: 'slack-scale', role: 'img', 'aria-label': `返程余量 ${slack} 分钟` },
+      h('i', { style: `--slack:${Math.max(0, Math.min(100, slack / 60 * 100))}%` })));
+}
 export const placeOf = (plan, item) => plan.places?.[item?.place_id] ?? null;
 export const itemKey = (item) => `${item.id}|${item.place_id ?? ''}`;
 export const isEditable = (item) => !!item && !item.locked && item.status === 'planned'

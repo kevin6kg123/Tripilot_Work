@@ -4,9 +4,11 @@ import { h, hhmm, toast, navUrl, logText, elapsed } from './util.js';
 import { railOf, railCard } from './rail.js';
 import { guideButton } from './guide.js';
 import { createMap, MODE_COLORS } from './map.js';
+import { renderDiagram, diagramPreview } from './diagram.js';
+import { startPlayback } from './playback.js';
 import {
   MODE_LABEL, KIND_LABEL, STATUS_LABEL, CHECKER_LABEL, METRICS, groupChecks, icon, allItems, placeOf, itemKey, isEditable, itemName,
-  ticketOf, tripNow, mapData, photoBlock, photoTips, legLine, demoBadge,
+  ticketOf, tripNow, mapData, photoBlock, photoTips, legLine, demoBadge, returnTicket,
 } from './plan.js';
 
 const VARIANT_LABEL = { balanced: '综合', photo: '摄影', relaxed: '轻松', max_coverage: '高效' };
@@ -39,9 +41,21 @@ export async function renderTrip(root, tripId, signal) {
   let busy = false;
   let railOpen = null;   // 正在展开候选车次的节点
   let map = null;
+  let pb = null;
+  function stopPlayback() {
+    pb?.stop();
+    pb = null;
+  }
+  signal.addEventListener('abort', stopPlayback, { once: true });
 
   const header = h('header', { class: 'topbar' });
   const timeline = h('section', { class: 'timeline', 'aria-label': '时间轴' });
+  const diagram = h('section', { class: 'diagram work-diagram', 'aria-label': '列车运行图' });
+  const play = h('button', { type: 'button', class: 'btn primary', onclick: () => {
+    stopPlayback();
+    pb = startPlayback(map, diagram, { ...view, days: [view.days[day]] });
+  } }, '▶ 一日走车');
+  const toolbar = h('div', { class: 'diagram-toolbar' }, play);
   const mapEl = h('div', { class: 'map' });
   const legend = h('div', { class: 'legend' });
   const detail = h('aside', { class: 'detail', 'aria-label': '地点详情' });
@@ -50,7 +64,7 @@ export async function renderTrip(root, tripId, signal) {
   const drawer = h('dialog', { class: 'drawer', 'aria-label': '行程体检' });
   drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(); });
   root.replaceChildren(h('div', { class: 'workbench' },
-    header, timeline, h('section', { class: 'map-wrap', 'aria-label': '地图' }, mapEl, legend), detail, replanBar, metricBar), drawer);
+    header, diagram, timeline, h('section', { class: 'map-wrap', 'aria-label': '地图' }, mapEl, legend), detail, replanBar, metricBar), drawer);
 
   const items = () => view.days?.[day]?.items ?? [];
   const current = () => items().find((it) => it.id === selected);
@@ -88,7 +102,7 @@ export async function renderTrip(root, tripId, signal) {
     const tabs = h('div', { class: 'tabs', role: 'group', 'aria-label': '日期' }, (view.days ?? []).map((d, i) =>
       h('button', {
         type: 'button', 'aria-pressed': String(i === day),
-        onclick: () => { day = i; selected = null; drawDay(); },
+        onclick: () => { stopPlayback(); day = i; selected = null; drawDay(); },
       }, `第 ${i + 1} 天`, h('small', {}, d.date.slice(5).replace('-', '/')))));
     const list = h('ol', {}, items().map((it, i) => {
       const ticket = ticketOf(view, it);
@@ -315,20 +329,56 @@ export async function renderTrip(root, tripId, signal) {
   }
 
   function drawDay() {
+    stopPlayback();
+    previewDelta = 0;
     if (!current()) selected = (items().find((it) => ['visit', 'meal'].includes(it.kind)) ?? items()[0])?.id ?? null;
     drawTimeline();
+    renderDiagram(diagram, view, { day, draggable: variant === null, onPreview: (id, delta) => {
+      stopPlayback();
+      if (previewDelta === delta && previewItem === id) return;
+      previewItem = id;
+      previewDelta = delta;
+      diagramPreview(diagram, view, { [id]: delta });
+      drawTicket(id);
+    } });
+    diagram.prepend(toolbar);
+    drawTicket();
     drawDetail();
     drawReplan();
     drawMap();
   }
 
+  function drawTicket(itemId = null) {
+    toolbar.querySelector('.return-ticket')?.remove();
+    play.disabled = !!previewDelta;
+    const ticket = returnTicket(view, previewDelta) ?? h('aside', { class: 'return-ticket' }, '返程余量待核实');
+    if (previewDelta) ticket.append(h('small', {}, '试算，未核验'),
+      h('button', { type: 'button', class: 'btn primary', onclick: () => {
+        const item = items().find((it) => it.id === itemId);
+        if (item && previewDelta) replan({ type: 'extend', item_id: item.id, minutes: previewDelta }, tripNow(trip, item.start).now);
+        previewDelta = 0;
+      } }, '确认重排'),
+      h('button', { type: 'button', class: 'btn', onclick: () => { previewDelta = 0; drawDay(); } }, '撤回'));
+    toolbar.prepend(ticket);
+  }
+
+  let previewDelta = 0;
+  let previewItem = null;
+
   function drawAll() {
+    stopPlayback();
     drawHeader();
     drawMetrics();
     drawDay();
   }
 
   drawAll();
+  const resize = new ResizeObserver(() => {
+    const svg = diagram.querySelector('svg');
+    if (svg && svg.viewBox.baseVal.width !== diagram.clientWidth) drawDay();
+  });
+  resize.observe(diagram);
+  signal.addEventListener('abort', () => resize.disconnect(), { once: true });
   try {
     const created = await createMap(mapEl, { onSelect: (id) => select(id, false) });
     if (signal.aborted) { created.destroy(); return; }
