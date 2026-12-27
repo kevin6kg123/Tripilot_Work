@@ -98,21 +98,28 @@ export async function renderGo(root, tripId, signal) {
     const next = list[list.indexOf(it) + 1];
     const ticket = ticketOf(trip, it);
     const stay = minutesBetween(it.start, it.end);
+    const leaving = it.kind==='home' && list[0]===it && next;
+    const destination = leaving ? placeOf(trip,next) : p;
+    const link = destination && navUrl(destination).replace('mode=walk',next?.leg?.mode==='transit' && leaving?'mode=bus':'mode=walk');
     const editable = isEditable(it) && !busy;
     root.replaceChildren(h('main', { class: 'go' }, header(it),
       message && h('p', { class: 'log', role: 'status' }, message),
       h('article', { class: 'go-card' },
-        p && photoBlock(p, 'photo hero'),
-        h('p', { class: 'eyebrow' }, `${KIND_LABEL[it.kind] ?? ''} · ${hhmm(it.start)}–${hhmm(it.end)}`),
-        h('h1', {}, itemName(trip, it)),
+        leaving ? h('section',{class:'departure'},
+          h('small',{},'出发前 · 第一段路程'),
+          h('div',{class:'endpoints'}, ...[it,next].map(stop=>h('div',{},h('time',{},hhmm(stop.start)),h('strong',{},itemName(trip,stop))))),
+          next.leg && legLine(next.leg)) : p && photoBlock(p, 'photo hero'),
+        !leaving && h('p', { class: 'eyebrow' }, `${KIND_LABEL[it.kind] ?? ''} · ${hhmm(it.start)}–${hhmm(it.end)}`),
+        leaving ? h('h1',{},'出发前检查') : h('h1', {}, itemName(trip, it)),
+        leaving && h('p',{},'确认地点和出发时间后，点击「出发」记录进度。导航将带你去第一站。'),
         guideButton(trip.trip_id, it, p, signal),
         ticket && h('p', {}, `${ticket.code} ${ticket.from}→${ticket.to} `, !ticket.verified && h('span', { class: 'tag warn' }, '待核实')),
         stay > 0 && h('p', {}, `建议停留 ${duration(stay)}`),
         photoTips(p?.photo),
-        next && h('section', { class: 'block' }, h('h3', {}, '下一站'),
+        next && !leaving && h('section', { class: 'block' }, h('h3', {}, '下一站'),
           h('p', {}, `${hhmm(next.start)} ${itemName(trip, next)}`), next.leg && legLine(next.leg))),
       h('div', { class: 'go-actions' },
-        p && h('a', { class: 'btn', href: navUrl(p), target: '_blank', rel: 'noopener' }, '高德导航'),
+        link && h('a', { class: 'btn', href: link, target: '_blank', rel: 'noopener' }, leaving?'导航去第一站':'高德导航'),
         h('button', { type: 'button', class: 'btn primary', disabled: busy, onclick: () => checkIn(it) }, it.kind === 'home' && list[0] === it ? '出发' : '完成打卡'),
         h('button', {
           type: 'button', class: 'btn', disabled: !editable, onclick: () => send({ type: 'skip', item_id: it.id }, it.start),

@@ -105,3 +105,39 @@ body:has(.skyHome){background:radial-gradient(ellipse at 16% 40%,#fff 3%,transpa
  .workbench{padding-bottom:25px}
  .placeArt img{max-height:150px;object-fit:contain}
 }
+.departure{background:linear-gradient(130deg,#1156ef,#2689ff);border-radius:20px;color:white;padding:20px;box-shadow:0 12px 24px #0a51d31c;margin:6px 0 12px}
+.departure small{opacity:.9;font-size:13px}
+.endpoints{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:12px 0 15px;position:relative}
+.endpoints:before{content:"→";position:absolute;inset:3px 0 auto;text-align:center;font-size:25px}
+.endpoints div:last-child{text-align:right}
+.endpoints time{display:block;font:700 30px/1.35 system-ui;letter-spacing:-1px}
+.endpoints strong{font-size:15px}
+.departure .leg{color:white}
+.go-card h1{font-size:24px}
+.go-card .hero{background:#edf3fa}
+.go-card .hero img{object-position:center}
+@media(max-width:480px){.topbar .trip-title p{white-space:normal}.departure{padding:15px}.endpoints time{font-size:26px}}
+
+.departure .leg .icon{color:white}
+.replayButton{margin-bottom:20px}
+.demoDialog{width:min(1240px,95vw);padding:22px;max-height:94dvh}
+.demoFlow{display:grid;grid-template-columns:minmax(320px,36%) 1fr;gap:22px}
+.demoFlow section{min-width:0;display:flex;flex-direction:column;gap:14px}
+.demoFlow p{margin:0;font-size:14px;line-height:1.8}
+.conversation{padding:20px;border:1px solid var(--line);border-radius:16px}
+.conversation .question{background:#e9f4ff;color:#184a8f;padding:14px;border-radius:14px 14px 2px 14px}
+.eventList{display:flex;gap:6px;flex-wrap:wrap}
+.eventList button{border:1px solid var(--line);padding:6px 10px;font-size:13px;background:white;border-radius:9px}
+.eventList button[aria-pressed=true]{background:#155ffc;color:white;border-color:transparent}
+.conversation progress{width:100%;height:7px;accent-color:var(--teal)}
+.conversation .stepNote{min-height:6em}
+.demoButtons{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.demoMapPane,.demoStops,.demoTrial{min-height:350px;flex:1;background:var(--paper);border-radius:14px;overflow:hidden}
+.demoMapPane{position:relative}.mapLabel{padding:12px 18px;font-size:14px}
+.demoMap{position:absolute;inset:46px 0 0}
+.demoStops button{display:block;text-align:left;width:100%;padding:10px 18px;border:0;border-bottom:1px solid var(--line);background:none;font-size:14px}
+.demoStops time{margin-right:20px;color:var(--teal);font-weight:bold}
+.demoStops button:hover{background:var(--teal-soft)}
+.demoTrial{padding:34px}
+.demoTrial strong,.demoTrial input{display:block;width:100%;margin:25px 0}
+@media(max-width:830px){.demoFlow{grid-template-columns:1fr}.demoDialog{padding:14px}.demoDialog h2{font-size:17px}.demoFlow .segmented button{font-size:14px;padding:6px}.demoFlow .btn{font-size:13px;padding:7px 10px}.demoTrial{padding:18px}.conversation{padding:12px}.demoMapPane{min-height:320px}.mapLabel{font-size:12px}.demoStops button{padding:9px;font-size:13px}}

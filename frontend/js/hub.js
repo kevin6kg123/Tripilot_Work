@@ -55,7 +55,7 @@ export async function renderHub(root,active){
   const body=h('main',{class:'hub'},h('h1',{},title));
   root.append(head(active),body);
   if(active==='templates'){
-    body.append(h('p',{},'选择一份历史行程进入工作台。你可以先试算，再决定是否调整。'),cases(),
+    body.append(h('p',{},'选择一份历史行程进入工作台。你可以先试算，再决定是否调整。'),h('button',{class:'btn primary replayButton',onclick:async()=>{const {preview}=await import('./preview.js');preview()}},'▶  回放广州规划过程'),cases(),
       h('h2',{},'用自己的条件再排一遍'),
       h('p',{},'模板只填写需求，不自动发送。请先确认日期与出发地点。'),
       ...['明天从琶洲出发去广州老城区，两人预算 600 元，喜欢拍照和粤菜，21:00 前到家。','周六早上从广州去深圳，两天一夜，喜欢看海和夜景，周日 19:00 前回到广州琶洲。','明天上午 9 点从广州琶洲出发，想逛陈家祠，17:30 前必须到广州南站。'].map(t=>

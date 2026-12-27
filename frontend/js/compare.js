@@ -171,12 +171,16 @@ function duelChart(el, plans, index, uid) {
 
 function boardLine(title, plan, color) {
   const slack = plan.metrics?.return_slack_min;
+  const arrival = allItems(plan).at(-1)?.end;
+  const date = arrival?.slice(0,10);
+  const deadline = plan.request?.latest_home?.slice(0,10);
+  const label = date && date !== deadline ? date.slice(5).replace('-','/')+' ' : '';
   const tone = slack < 0 && 'is-late';
   return h('p', {},
     s('svg', { viewBox: '0 0 34 8', 'aria-hidden': 'true' }, s('line', { x1: 0, x2: 34, y1: 4, y2: 4, stroke: color, 'stroke-width': 5 })),
     title,
-    h('strong', { class: tone }, hhmm(allItems(plan).at(-1)?.end)),
-    h('span', { class: tone }, Number.isFinite(slack) ? `到家，${slack < 0 ? '' : '余 '}${slackText(slack)}` : '到家，余量未知'));
+    h('strong', { class: tone }, hhmm(arrival)),
+    h('span', { class: tone }, Number.isFinite(slack) ? `${label}到家，${slack < 0 ? '' : '余 '}${slackText(slack)}` : '到家，余量未知'));
 }
 
 function duel(baseline, optimized, signal) {

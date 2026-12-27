@@ -54,7 +54,8 @@ export async function renderTrip(root, tripId, signal) {
   const header = h('header', { class: 'topbar' });
   const timeline = h('section', { class: 'timeline', 'aria-label': '时间轴' });
   const diagram = h('section', { class: 'diagram work-diagram', 'aria-label': '列车运行图' });
-  const small = matchMedia('(max-width: 750px), (max-height: 800px)').matches;
+  const compactViewport=matchMedia('(max-width: 750px), (max-height: 800px)');
+  const small=compactViewport.matches;
   diagram.classList.toggle('compact',small);
   const play = h('button', { type: 'button', class: 'btn primary', onclick: () => {
     stopPlayback();
@@ -64,6 +65,9 @@ export async function renderTrip(root, tripId, signal) {
   const toolbar = h('div', { class: 'diagram-toolbar' }, h('div',{class:'skyControls'},
     h('button',{class:'btn',onclick:()=>showWeather(view.city||trip.city)},'近期天气'),
     h('button',{class:'btn foldToggle',onclick:(e)=>{stopPlayback();const off=diagram.classList.toggle('compact'); e.target.textContent=off?'展开运行图':'收起运行图'; window.dispatchEvent(new Event('resize'));}},small?'展开运行图':'收起运行图'),play));
+  compactViewport.addEventListener('change', e=>{
+    if(e.matches!==diagram.classList.contains('compact') && !previewDelta)toolbar.querySelector('.foldToggle').click();
+  },{signal});
   const mapEl = h('div', { class: 'map' });
   const legend = h('div', { class: 'legend' });
   const detail = h('aside', { class: 'detail', 'aria-label': '地点详情' });

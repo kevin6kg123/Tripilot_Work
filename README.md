@@ -14,6 +14,10 @@
 | [广深两天一夜](https://www.geolearn.help/Tripilot/app/#/trip/demo-gz-sz-2day) | 按天查看酒店、车次和接驳，比较不同排法 |
 | [粘贴攻略体检](https://www.geolearn.help/Tripilot/app/#/trip/demo-audit) | 展开体检明细，查看路线冲突与修复记录 |
 
+在 [模板中心](https://www.geolearn.help/Tripilot/app/#/templates) 回放广州案例的七个子任务。左侧可暂停、跳转步骤，右侧可在地图与逐站清单之间切换。可以试算额外停留时间，再用同一模板发起自己的规划。
+
+![模板回放与地图选点](docs/screens/web/preview.png)
+
 示例的首次调整会另存行程。任务中心只在当前浏览器保存入口。在线规划会将文本交给服务端解析，避免填写证件号码和联系方式。行程链接可以打开对应内容，请勿公开私人行程。
 
 ![高德地图与时间表](docs/screens/web/trip.png)
@@ -166,7 +170,7 @@ py -3.11 -m unittest discover -s tests -p "test_harness*.py"
 py -3.11 -m pytest experiments/test_experiments.py -q
 ```
 
-详见 `experiments/README.md`。
+详见 `experiments/README.md`。安装 Playwright 并准备好 Edge 后，可运行 `py -3.11 tests/web_smoke.py` 验证线上入口、回放、试算、出行模式及断网打开的 HTML。
 
 ## 已知限制
 
