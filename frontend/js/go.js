@@ -1,8 +1,9 @@
+import { remember } from './hub.js';
 // 出行模式：手机优先，一次只看当前一站。
 import { api } from './api.js';
 import { h, hhmm, toast, navUrl, logText, minutesBetween, duration, store } from './util.js';
 import { guideButton } from './guide.js';
-import { openCheckin, saveCheckin } from './checkin.js';
+import { copyCheckins, openCheckin, saveCheckin } from './checkin.js';
 import {
   KIND_LABEL, allItems, placeOf, itemKey, isEditable, itemName, ticketOf, tripNow, photoBlock, photoTips, legLine, demoBadge, returnTicket,
 } from './plan.js';
@@ -13,7 +14,7 @@ export async function renderGo(root, tripId, signal) {
   if (signal.aborted) return;
   document.title = `出行中 · ${trip.title}`;
 
-  const key = `tripilot.done.${tripId}`;
+  let key = `tripilot.done.${tripId}`;
   const saved = store.get(key, []);
   const done = new Set(Array.isArray(saved) ? saved : []);
   let busy = false;
@@ -29,6 +30,13 @@ export async function renderGo(root, tripId, signal) {
       const logged = trip.replan_log?.length ?? 0;
       const next = await api.replan(trip.trip_id, tripNow(trip, fallback).now, event);
       if (signal.aborted) return;
+      if (trip.trip_id !== next.trip_id) {
+        remember(next.trip_id,next.title);
+        await copyCheckins(trip.trip_id,next.trip_id);
+        key = `tripilot.done.${next.trip_id}`;
+        store.set(key,[...done]);
+        history.replaceState(null,'','#/go/'+encodeURIComponent(next.trip_id));
+      }
       trip = next;
       const log = trip.replan_log ?? [];
       message = log.length > logged ? logText(log.at(-1)) : '';

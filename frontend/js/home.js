@@ -1,24 +1,13 @@
 // 首页与生成过程页。
 import { api } from './api.js';
 import { h, hhmm, toast, elapsed } from './util.js';
-import { itemName } from './plan.js';
-import { renderDiagram } from './diagram.js';
-
+import { head, cases, tour, remember } from './hub.js';
 const SAMPLES = [
   ['广州一日 · 摄影美食', '明天两个人从琶洲出发，在广州玩一天。喜欢摄影和美食，想慢慢逛，一定要去沙面，不去广州塔。预算 600 元，晚上 9 点前回到琶洲。'],
   ['广州→香港 · 两天一夜', '这周日从广州琶洲出发去香港，情侣两个人玩两天一夜，喜欢摄影和夜景，周一 19:00 前回到琶洲。'],
   ['严格返程 · 17:30 到广州南', '明天早上 9 点一个人从琶洲出发，在广州玩，喜欢历史和美食，想去陈家祠。行程终点是广州南站，17:30 前必须到。'],
 ];
 
-// 能力说明
-const ABILITIES = [
-  ['路线时间', '来自高德路线规划，取不到时明确标注估算'],
-  ['行程求解', '小规模精确求解，大规模启发式搜索'],
-  ['自动核验', '9 项检查，能修的自动修，其余如实标出'],
-  ['照着玩', '逐站打卡，晚了或想多玩都能重排'],
-];
-
-// 静态样例：时刻与数字取自一次真实生成的广州一日行程（2026-12-28），路线图形是抽象示意。
 const PREFS = [
   ['photography', '摄影'], ['food', '美食'], ['citywalk', '城市漫步'], ['history', '历史'], ['museum', '博物馆'],
   ['nature', '自然'], ['nightview', '夜景'], ['shopping', '购物'], ['couple', '情侣'], ['family', '亲子'], ['christmas', '圣诞'],
@@ -30,7 +19,12 @@ export async function renderHome(root, _param, signal) {
   const prefs = new Set();
   let pace = null; // 没动过的选项不提交，由后端按描述识别
 
-  const text = h('textarea', { id: 'need', rows: 4, required: true, value: SAMPLES[0][1] });
+  const text = h('textarea', { id: 'need', maxlength: 3000, rows: 4, required: true, value: SAMPLES[0][1] });
+  try {
+    const preset=sessionStorage.getItem('tripilot.prefill');
+    if(preset) text.value=preset;
+    sessionStorage.removeItem('tripilot.prefill');
+  } catch {}
   const tickets = h('textarea', { id: 'tickets', rows: 2, placeholder: '每行一张，例如：G1234 08:54 广州南→深圳北 09:30' });
   const travelers = h('input', { id: 'travelers', type: 'number', min: 1, max: 20, placeholder: '按描述' });
   const budget = h('input', { id: 'budget', type: 'number', min: 0, step: 50, placeholder: '按描述' });
@@ -39,7 +33,7 @@ export async function renderHome(root, _param, signal) {
     id: 'pace', type: 'range', min: 0, max: 2, step: 1, value: 1,
     oninput: () => { [pace, paceOut.textContent] = PACES[slider.value]; },
   });
-  const submit = h('button', { class: 'btn primary large', type: 'submit' }, '生成我的完整旅行');
+  const submit = h('button', { class: 'btn primary large', type: 'submit' }, '开始规划　→');
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -54,6 +48,7 @@ export async function renderHome(root, _param, signal) {
     submit.disabled = true;
     try {
       const { job_id: job } = await api.plan(need, overrides);
+      if (!signal.aborted) remember(job, '规划任务 · 查看进度', 'plan');
       if (!signal.aborted) location.hash = `#/plan/${encodeURIComponent(job)}`;
     } catch (err) {
       toast(err.message);
@@ -62,7 +57,7 @@ export async function renderHome(root, _param, signal) {
   }
 
   const guideText = h('textarea', {
-    id: 'guide-text', rows: 9, required: true, placeholder: '把攻略原文贴进来，例如：上午 9 点到陈家祠，逛一小时，然后去沙面……',
+    id: 'guide-text', maxlength: 3000, rows: 7, required: true, placeholder: '把攻略原文贴进来，例如：上午 9 点到陈家祠，逛一小时，然后去沙面……',
   });
   const auditSubmit = h('button', { class: 'btn primary large', type: 'submit' }, '体检并修复');
   const auditForm = h('form', {
@@ -91,28 +86,10 @@ export async function renderHome(root, _param, signal) {
     auditForm.hidden = !audit;
     [...modes.children].forEach((b, i) => b.setAttribute('aria-pressed', String(audit === (i === 1))));
   };
-  modes.append(h('button', { type: 'button', 'aria-pressed': 'true', onclick: () => setMode(false) }, '帮我从头排'),
-    h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => setMode(true) }, '我已经有攻略'));
+  modes.append(h('button', { type: 'button', 'aria-pressed': 'true', onclick: () => setMode(false) }, '智能规划'),
+    h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => setMode(true) }, '攻略体检'));
   api.hasAudit().then((ok) => { if (!signal.aborted) modes.hidden = !ok; });
 
-  const examples = h('section', { class: 'examples', hidden: true });
-  const showcase = h('figure', { class: 'showcase' });
-  const sampleDiagram = h('div', { class: 'diagram home-diagram' });
-  showcase.append(h('figcaption', {}, h('span', { class: 'tag demo' }, '样例行程'), h('strong', {}, '广州 · 一日游')), sampleDiagram);
-  api.trip('demo-guangzhou-1day').then((plan) => {
-    if (signal.aborted) return;
-    const items = plan.days[0].items;
-    const list = h('ol');
-    items.forEach((it, i) => {
-      const stay = Math.round((Date.parse(it.end) - Date.parse(it.start)) / 60000);
-      list.append(h('li', {}, h('time', {}, hhmm(it.start)), h('strong', {}, itemName(plan, it)),
-        h('span', {}, it.kind === 'home' ? (i ? '到家' : '出发') : `停留 ${stay} 分钟`)));
-    });
-    showcase.append(list, h('p', {}, `最晚 ${hhmm(plan.request.latest_home)} 到家 · 返程余量 ${plan.metrics.return_slack_min} 分钟`));
-    const resize = new ResizeObserver(() => renderDiagram(sampleDiagram, plan));
-    resize.observe(sampleDiagram);
-    signal.addEventListener('abort', () => resize.disconnect(), { once: true });
-  }).catch(() => { sampleDiagram.textContent = '样例行程暂时无法加载'; });
   const samples = h('div', { class: 'samples', role: 'group', 'aria-label': '示例需求' }, h('span', {}, '试试'),
     SAMPLES.map(([label, need]) => h('button', {
       type: 'button', class: 'link', onclick: () => { text.value = need; text.focus(); },
@@ -137,28 +114,19 @@ export async function renderHome(root, _param, signal) {
     h('details', {}, h('summary', {}, '导入车票（可选）'),
       h('label', { for: 'tickets', class: 'hint' }, '车票时间会锁定在行程里，车次仍需你在 12306 核实'), tickets),
     submit);
-  root.append(h('main', { class: 'home' },
-    h('header', { class: 'masthead' }, h('span', { class: 'brand' }, 'Tripilot')),
-    h('div', { class: 'hero-grid' }, h('div', { class: 'hero-main' },
-    h('h1', {}, '说说你想怎么玩，', h('br'), '从出门到回家一起排好'),
-    modes, planForm, auditForm), showcase),
-    h('ul', { class: 'abilities' }, ABILITIES.map(([name, line]) => h('li', {}, h('strong', {}, name), h('span', {}, line)))),
-    examples));
 
-  try {
-    const list = await api.examples();
-    if (signal.aborted || !list.length) return;
-    examples.hidden = false;
-    examples.append(h('h2', {}, '历史演示案例'),
-      h('div', { class: 'cards' }, list.map((ex) =>
-        h('a', { class: 'card', href: `#/trip/${encodeURIComponent(ex.trip_id)}` },
-          h('span', { class: 'tag demo' }, '历史演示'),
-          h('strong', {}, ex.title), h('span', {}, ex.subtitle)))));
-  } catch (err) {
-    if (!signal.aborted) toast(err.message);
-  }
+  const extra = h('details',{class:'filterPanel'},h('summary',{},'更多条件 · 偏好、预算与车票'));
+  extra.append(...[...planForm.children].slice(3,-1));
+  planForm.insertBefore(extra,submit);
+  const help=h('button',{class:'how',type:'button',onclick:()=>tour(text)},'快速上手  ?');
+  const panel=h('section',{class:'composer'},h('div',{class:'modeRow'},modes,help),planForm,auditForm,
+    h('small',{class:'privacy'},'提交后将由云端模型解析。请勿输入证件号、手机号等隐私信息。'));
+  root.append(head(),h('main',{class:'skyHome'},h('div',{class:'heroSky'},
+    h('div',{class:'placeArt'},h('h1',{},'想去哪儿，',h('br'),h('em',{},'几点回家？')),
+      h('p',{},'用高德真实路网，把沿途的每一站排进今天。'),
+      h('img',{src:'assets/canton.webp',width:930,height:620,fetchpriority:'high',alt:'广州城市旅行路线插画'})),panel),
+    h('div',{class:'caseHead'},h('h2',{},'先体验一段行程'),h('span',{},'历史案例 · 直接打开')),cases()));
 }
-
 const DONE = new Set(['done', 'ok', 'success']);
 const STEP_LABEL = { running: '进行中', error: '失败', warning: '需留意', pending: '等待' };
 
@@ -183,9 +151,10 @@ function stepDetail(detail) {
 export async function renderPlan(root, jobId, signal) {
   document.title = '正在生成 · Tripilot';
   const title = h('h1', {}, '正在排你的行程');
+  const counter=h('progress',{max:7,value:0,'aria-label':'已完成的任务'});
   const list = h('ol', { class: 'steps' });
   const note = h('p', { class: 'hint', role: 'status' }, '正在读取进度');
-  root.append(h('main', { class: 'progress' }, h('a', { class: 'brand', href: '#/' }, 'Tripilot'), title, list, note));
+  root.append(h('main', { class: 'progress' }, h('a', { class: 'brand', href: '#/' }, 'Tripilot'), title, counter, list, note, h('a',{class:'btn',href:'#/tasks'},'查看任务中心')));
 
   let failures = 0;
   while (!signal.aborted) {
@@ -200,6 +169,7 @@ export async function renderPlan(root, jobId, signal) {
     if (signal.aborted) return;
     if (job) {
       const steps = job.steps ?? [];
+      counter.max=steps.length||7;counter.value=steps.filter(s=>DONE.has(s.status)||s.status==='warning').length;
       list.replaceChildren(...steps.map((s, i) => {
         const state = DONE.has(s.status) ? 'done' : s.status in STEP_LABEL ? s.status : 'pending';
         return h('li', { class: `step ${state}` },
@@ -208,6 +178,7 @@ export async function renderPlan(root, jobId, signal) {
           s.detail && stepDetail(s.detail));
       }));
       if (job.status === 'done' && job.trip_id) {
+        remember(job.trip_id,'我的旅行','trip',jobId);
         location.replace(`#/trip/${encodeURIComponent(job.trip_id)}`);
         return;
       }

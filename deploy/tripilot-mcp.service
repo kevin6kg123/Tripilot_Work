@@ -1,0 +1,20 @@
+[Unit]
+Description=Tripilot MCP
+After=network-online.target
+[Service]
+User=tripilot
+Group=tripilot
+WorkingDirectory=/srv/tripilot/current
+
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/tripilot/venv/bin/python -m backend.app.bridge
+Restart=on-failure
+RestartSec=4
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+InaccessiblePaths=/srv/tripilot/data /run/tripilot-parse
+MemoryMax=1200M
+[Install]
+WantedBy=multi-user.target

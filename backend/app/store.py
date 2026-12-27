@@ -68,7 +68,7 @@ def current_log() -> list | None:
 
 # ---------------------------------------------------------------- jobs
 def new_job(text: str, step_defs: list[tuple[str, str]]) -> dict:
-    job_id = "job_" + uuid.uuid4().hex[:10]
+    job_id = "job_" + uuid.uuid4().hex
     job = {
         "job_id": job_id, "status": "running", "created_at": now_iso(), "text": text,
         "steps": [{"name": label, "key": key, "status": "pending", "detail": "", "t": None, "t_end": None, "ms": None}

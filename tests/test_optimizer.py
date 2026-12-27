@@ -420,6 +420,17 @@ class OptimizerTests(unittest.TestCase):
         self.assertIsNone(by_place(waiting, "s")["leg"])
         self.assertNotEqual(waiting["harness"]["final_status"], "FAIL")
 
+    def test_shorten_preserves_positive_stay(self):
+        p = problem()
+        plan = as_plan(p, solve(p)[0])
+        a = by_place(plan, "a")
+        def change(delta):
+            return replan(plan, dict(type="extend", item_id=a["id"], minutes=delta),
+                          at("09:00"), lookup(p))
+        self.assertEqual(duration(by_place(change(-15), "a")), duration(a)-15)
+        self.assertFalse(change(-duration(a))["feasible"])
+        self.assertEqual(duration(a), 60)
+
     def test_replan_other_events(self):
         p = problem()
         p["candidates"] = ["a", "b"]

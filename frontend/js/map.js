@@ -2,7 +2,7 @@
 import { api } from './api.js';
 
 export const MODE_COLORS = {
-  walking: '#1F3FA8', transit: '#1F3FA8', driving: '#1F3FA8', railway: '#13211B', ferry: '#1F3FA8',
+  walking: '#009c81', transit: '#2166ff', driving: '#1F3FA8', railway: '#13211B', ferry: '#1F3FA8',
 };
 
 let loader;
@@ -10,7 +10,7 @@ function loadAMap() {
   loader ??= (async () => {
     const cfg = await api.config();
     if (!cfg.amap_js_key) throw new Error('未配置高德 JS Key，地图不可用');
-    window._AMapSecurityConfig = { securityJsCode: cfg.amap_js_security };
+    window._AMapSecurityConfig = cfg.amap_proxy ? { serviceHost: new URL('../_AMapService',document.baseURI).href } : { securityJsCode: cfg.amap_js_security };
     await new Promise((resolve, reject) => {
       const s = document.createElement('script');
       s.src = `https://webapi.amap.com/maps?v=2.0&key=${encodeURIComponent(cfg.amap_js_key)}`;

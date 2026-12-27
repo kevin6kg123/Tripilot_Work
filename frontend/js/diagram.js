@@ -87,11 +87,21 @@ export function renderDiagram(el, plan, opts = {}) {
     root.append(row.stop, row.point);
     if (opts.draggable && item.kind !== 'home' && !item.locked && ['visit', 'meal'].includes(item.kind)) {
       const handle = svg('circle', { cx: endX, cy: rowY, r: 9, class: 'diagram-handle', tabindex: 0, role: 'slider', 'aria-label': `调整${itemName(plan, item)}停留时间`, 'data-item': item.id });
+      const min = Math.max(-120, -Math.max(0, Math.floor((time(item.end) - time(item.start) - 15) / 15)) * 15);
+      handle.setAttribute('aria-valuemin',min);
+      handle.setAttribute('aria-valuemax',180);
+      handle.setAttribute('aria-valuenow',0);
+      handle.addEventListener('keydown',event=>{
+        const delta = {ArrowLeft:-15,ArrowDown:-15,ArrowRight:15,ArrowUp:15}[event.key];
+        if (!delta) return;
+        event.preventDefault();
+        opts.onPreview?.(item.id,Math.max(min, Math.min(180,(row.delta||0)+delta)));
+      });
       handle.addEventListener('pointerdown', (event) => {
         event.preventDefault(); handle.setPointerCapture(event.pointerId);
         const scale = root.getScreenCTM().a * (width - left - right) / span;
         const initial = row.delta || 0;
-        const min = Math.max(-120, -Math.floor((time(item.end) - time(item.start)) / 15) * 15);
+
         const move = e => {
           const delta = initial + Math.round((e.clientX - event.clientX) / scale / 15) * 15;
           opts.onPreview?.(item.id, Math.max(min, Math.min(180, delta)));
@@ -112,6 +122,7 @@ export function renderDiagram(el, plan, opts = {}) {
       row.stop.setAttribute('x2', row.endX + shift);
       row.stop.classList.toggle('is-preview', !!row.delta || shift !== 0);
       row.handle?.setAttribute('cx', row.endX + shift);
+      row.handle?.setAttribute('aria-valuenow',row.delta);
       row.route?.setAttribute('transform', `translate(${shift} 0)`);
       row.route?.classList.toggle('is-preview', shift !== 0);
     }

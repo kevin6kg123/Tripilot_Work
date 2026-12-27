@@ -36,6 +36,8 @@ def provider() -> str:
 
 def llm_ready() -> bool:
     p = provider()
+    if p == "socket":
+        return Path("/run/tripilot-parse/parse.sock").exists()
     if p == "openai":
         return bool(os.getenv("LLM_BASE_URL") and os.getenv("LLM_API_KEY") and os.getenv("LLM_MODEL"))
     if p == "cli":
@@ -117,6 +119,8 @@ def _run_openai(prompt: str, system: str, timeout: int) -> str:
 
 def chat_json(prompt: str, system: str = "", timeout: int = 150, tag: str = "llm.chat", use_cache: bool = True) -> Any | None:
     """Ask the model for JSON. None when disabled, failing, or the reply is not parseable JSON."""
+    if provider() == "socket" and tag not in {"llm.parse_request", "llm.audit_parse"}:
+        return None
     if not llm_ready():
         return None
     now = time.time()
@@ -136,9 +140,17 @@ def chat_json(prompt: str, system: str = "", timeout: int = 150, tag: str = "llm
     err = ""
     obj = None
     with _sem:
-        for attempt in range(2):
+        for attempt in range(1 if provider() == "socket" else 2):
             try:
-                raw = _run_cli(full, timeout) if provider() == "cli" else _run_openai(full if not system else prompt + "\n\n只输出一个可被解析的 JSON，不要任何解释。", system, timeout)
+                if provider() == "socket":
+                    import socket
+                    with socket.socket(socket.AF_UNIX) as sock:
+                        sock.settimeout(65)
+                        sock.connect("/run/tripilot-parse/parse.sock")
+                        sock.sendall(json.dumps({"tag":tag,"prompt":full},ensure_ascii=False).encode()+b"\n")
+                        raw = json.loads(sock.makefile("rb").readline(64000))
+                else:
+                    raw = _run_cli(full, timeout) if provider() == "cli" else _run_openai(full if not system else prompt + "\n\n只输出一个可被解析的 JSON，不要任何解释。", system, timeout)
                 obj = extract_json(raw)
                 if obj is not None:
                     break

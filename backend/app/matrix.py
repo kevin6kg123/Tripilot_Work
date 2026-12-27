@@ -123,7 +123,7 @@ def _edge(a: dict, b: dict, mode: str | None, depart: str | None, with_drive: bo
     auto_mode = "walking" if dist <= WALK_LIMIT_M else "transit"
     chosen = mode or ("walking" if dist <= WALK_LIMIT_M else "transit")
     # Bus/metro timetables depend on the hour of departure: keep one memory entry per departure bucket.
-    bucket = _depart_parts(depart)[1] if chosen == "transit" and mode in (None, "transit") else None
+    bucket = _depart_parts(depart) if chosen == "transit" and mode in (None, "transit") else None
     ck = (_key(a), _key(b), "auto" if mode in (None, auto_mode) else mode, bucket)
     with _mem_lock:
         hit = _mem.get(ck)
@@ -173,7 +173,7 @@ def _edge(a: dict, b: dict, mode: str | None, depart: str | None, with_drive: bo
 def matrix_fn(a: dict, b: dict, mode: str | None = None, depart: str | None = None) -> dict:
     """Public routing function handed to optimizer.replan / harness. Never raises."""
     try:
-        return _scale(_edge(a, b, mode, depart, with_drive=True))
+        return _scale(_edge(a, b, mode, depart, with_drive=False))
     except Exception as e:                                           # last-resort safety net
         out = estimate_leg(a, b, mode)
         out["error"] = type(e).__name__

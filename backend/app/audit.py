@@ -172,7 +172,7 @@ def audit_text(text: str) -> dict:
             req["raw_text"] = text.strip()
             req["tickets"] = []
             title = f"{city or '行程'} · 粘贴行程审核"
-            plan = {"trip_id": "audit-" + uuid.uuid4().hex[:8], "mode": "live", "title": title,
+            plan = {"trip_id": "audit-" + uuid.uuid4().hex, "mode": "live", "title": title,
                     "subtitle": f"{travelers} 人 · 按原文时间核验并修复", "city": city, "created_at": store.now_iso(seconds=False),
                     "request": req, "places": places, "days": days, "metrics": {},
                     "constraints": {"must": [], "candidates": [k for k, p in places.items() if p["category"] in ("sight", "food")],

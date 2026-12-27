@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tripilot": {
+      "type": "http",
+      "url": "https://www.geolearn.help/Tripilot/mcp"
+    }
+  }
+}

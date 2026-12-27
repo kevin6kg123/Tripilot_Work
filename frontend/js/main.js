@@ -1,4 +1,5 @@
 // 路由与页面生命周期。
+import { renderHub } from './hub.js';
 import { h } from './util.js';
 import { renderHome, renderPlan } from './home.js';
 import { renderTrip } from './trip.js';
@@ -7,6 +8,7 @@ import { renderCompare } from './compare.js';
 import { renderCheckins } from './checkin.js';
 
 const routes = [
+  [/^#\/(templates|tasks|tools)$/, renderHub],
   [/^#?\/?$/, renderHome],
   [/^#\/plan\/([^/]+)$/, renderPlan],
   [/^#\/trip\/([^/]+)$/, renderTrip],

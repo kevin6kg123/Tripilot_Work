@@ -11,6 +11,7 @@ import re
 import threading
 import traceback
 import uuid
+import os
 from datetime import date, datetime, timedelta
 
 from . import candidates as C
@@ -392,7 +393,7 @@ def run_pipeline(job: dict, text: str, overrides: dict | None = None) -> str:
             return _run(job, text, overrides, log)
         except Exception as e:
             traceback.print_exc()
-            msg = f"{type(e).__name__}: {e}"
+            msg = "服务暂时无法完成规划，请稍后再试或打开历史案例。" if os.getenv("TRIPILOT_PUBLIC") else f"{type(e).__name__}: {e}"
             for s in job["steps"]:
                 if s["status"] == "running":
                     store.step_end(job, s["key"], "error", msg[:200])
@@ -517,7 +518,7 @@ def _run(job: dict, text: str, overrides: dict | None, log: list) -> str:
     for v in variants:
         attach_drive(v["days"], places, req["earliest_depart"])
     title, subtitle = make_title(req)
-    trip_id = "trip-" + uuid.uuid4().hex[:8]
+    trip_id = "trip-" + uuid.uuid4().hex
     req_clean = {k_: v for k_, v in req.items() if not k_.startswith("_")}
     plan = {
         "trip_id": trip_id, "mode": "live", "title": title, "subtitle": subtitle, "city": req["city"],
@@ -603,6 +604,8 @@ def replan_trip(plan: dict, event: dict, now: str) -> dict:
         new["tool_log"] = (old_log + log)[-800:]
         new["mode"] = "live"
         new.setdefault("replan_events", []).append({"now": now, "event": event})
+    if new["trip_id"].startswith("demo-"):
+        new["trip_id"] = "trip-" + uuid.uuid4().hex
     store.save_trip(new)
     return new
 
@@ -685,6 +688,8 @@ def switch_ticket(plan: dict, leg: str, code: str, depart: str) -> dict:
         new["mode"] = "live"
         new.pop("alternatives", None)          # the other variants still carry the old train
         new.setdefault("replan_log", []).append(f"换乘 {leg}: {code} {depart[5:].replace('T', ' ')}{relaxed_note}")
+    if new["trip_id"].startswith("demo-"):
+        new["trip_id"] = "trip-" + uuid.uuid4().hex
     store.save_trip(new)
     return new
 

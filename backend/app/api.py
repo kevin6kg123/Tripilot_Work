@@ -6,12 +6,13 @@ import tempfile
 from pathlib import Path
 from urllib.parse import quote
 
+from starlette.background import BackgroundTask
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-from . import audit, llm, photos_api, pipeline, store
+from . import weather, audit, llm, photos_api, pipeline, store
 from .tools import amap as A
 
 store.load_env()
@@ -19,10 +20,11 @@ FRONTEND = store.ROOT / "frontend"
 
 app = FastAPI(title="Tripilot", version="1.0")
 app.include_router(photos_api.router)
+app.include_router(weather.router)
 
 
 class PlanBody(BaseModel):
-    text: str
+    text: str = Field(max_length=3000)
     overrides: dict | None = None
 
 
@@ -33,7 +35,7 @@ class ReplanBody(BaseModel):
 
 
 class AuditBody(BaseModel):
-    text: str
+    text: str = Field(max_length=3000)
 
 
 class TicketBody(BaseModel):
@@ -51,7 +53,7 @@ def _trip_or_404(trip_id: str) -> dict:
 
 @app.get("/api/config")
 def config():
-    return {"amap_js_key": os.getenv("AMAP_JS_KEY", ""), "amap_js_security": os.getenv("AMAP_JS_SECURITY", ""),
+    return {"amap_js_key": os.getenv("AMAP_JS_KEY", ""), "amap_proxy":bool(os.getenv("TRIPILOT_PUBLIC")), "amap_js_security": "" if os.getenv("TRIPILOT_PUBLIC") else os.getenv("AMAP_JS_SECURITY", ""),
             "llm_ready": llm.llm_ready(), "amap_ready": A.get_client().ready}
 
 
@@ -64,6 +66,10 @@ def examples():
 def plan(body: PlanBody):
     if not body.text.strip():
         raise HTTPException(400, "text is empty")
+    if os.getenv("TRIPILOT_PUBLIC") and body.overrides:
+        allowed = {"travelers","budget_cny","preferences","pace","tickets_text"}
+        if body.overrides.keys() - allowed:
+            raise HTTPException(400, "请通过网页设置行程偏好")
     return {"job_id": pipeline.start_job(body.text.strip(), body.overrides)}
 
 
@@ -130,14 +136,18 @@ def export(name: str):
         raise HTTPException(404, "use /api/export/{trip_id}.docx or .ics")
     plan_ = _trip_or_404(stem)
     from . import publisher
-    out = Path(tempfile.gettempdir()) / f"tripilot_{store._safe(stem)}.{ext}"
+    out = Path(tempfile.mkdtemp(prefix="tripilot_export_")) / f"plan.{ext}"
     if ext == "docx":
-        publisher.export_docx(plan_, str(out))
+        publisher.export_docx(plan_, str(out), cache_dir=str(store.CACHE_DIR / "book"))
         media = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
     else:
         publisher.export_ics(plan_, str(out))
         media = "text/calendar; charset=utf-8"
-    return FileResponse(str(out), media_type=media, filename=f"{store._safe(stem)}.{ext}")
+    def clean_export():
+        out.unlink(missing_ok=True)
+        out.parent.rmdir()
+    return FileResponse(str(out), media_type=media, filename=f"{store._safe(stem)}.{ext}",
+                        background=BackgroundTask(clean_export))
 
 
 @app.get("/api/navurl")

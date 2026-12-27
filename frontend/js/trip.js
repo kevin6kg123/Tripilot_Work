@@ -1,4 +1,6 @@
 // 工作台：时间轴、地图、详情三栏，加体检抽屉与重规划。
+import { downloads, monitor } from './delivery.js';
+import { remember, showWeather } from './hub.js';
 import { api } from './api.js';
 import { h, hhmm, toast, navUrl, logText, elapsed } from './util.js';
 import { railOf, railCard } from './rail.js';
@@ -33,6 +35,7 @@ export async function renderTrip(root, tripId, signal) {
   let trip = await api.trip(tripId);
   if (signal.aborted) return;
 
+  remember(trip.trip_id,trip.title);
   let view = trip;       // 当前显示的方案；备选方案只读
   let variant = null;
   let day = 0;
@@ -51,11 +54,16 @@ export async function renderTrip(root, tripId, signal) {
   const header = h('header', { class: 'topbar' });
   const timeline = h('section', { class: 'timeline', 'aria-label': '时间轴' });
   const diagram = h('section', { class: 'diagram work-diagram', 'aria-label': '列车运行图' });
+  const small = matchMedia('(max-width: 750px), (max-height: 800px)').matches;
+  diagram.classList.toggle('compact',small);
   const play = h('button', { type: 'button', class: 'btn primary', onclick: () => {
     stopPlayback();
+    if(diagram.classList.contains('compact')) toolbar.querySelector('.foldToggle').click();
     pb = startPlayback(map, diagram, { ...view, days: [view.days[day]] });
   } }, '▶ 一日走车');
-  const toolbar = h('div', { class: 'diagram-toolbar' }, play);
+  const toolbar = h('div', { class: 'diagram-toolbar' }, h('div',{class:'skyControls'},
+    h('button',{class:'btn',onclick:()=>showWeather(view.city||trip.city)},'近期天气'),
+    h('button',{class:'btn foldToggle',onclick:(e)=>{stopPlayback();const off=diagram.classList.toggle('compact'); e.target.textContent=off?'展开运行图':'收起运行图'; window.dispatchEvent(new Event('resize'));}},small?'展开运行图':'收起运行图'),play));
   const mapEl = h('div', { class: 'map' });
   const legend = h('div', { class: 'legend' });
   const detail = h('aside', { class: 'detail', 'aria-label': '地点详情' });
@@ -90,8 +98,8 @@ export async function renderTrip(root, tripId, signal) {
       variants.length > 0 && h('div', { class: 'segmented', role: 'group', 'aria-label': '方案' },
         pick(null, null), variants.map((v) => pick(v.key, v.plan))),
       h('nav', { class: 'actions' },
-        h('a', { class: 'btn', href: api.exportUrl(trip.trip_id, 'docx'), download: true }, '导出 Word'),
-        h('a', { class: 'btn', href: api.exportUrl(trip.trip_id, 'ics'), download: true }, '导出日历'),
+        h('button', { class: 'btn', onclick:()=>monitor(trip) }, '任务监控'),
+        h('button', { class: 'btn', onclick:()=>downloads(trip) }, '行程文件'),
         h('a', { class: 'btn', href: `#/compare/${id}` }, '对比'),
         h('a', { class: 'btn', href: `#/checkins/${id}` }, '我的打卡'),
         h('a', { class: 'btn primary', href: `#/go/${id}` }, '进入出行模式')),
@@ -170,7 +178,12 @@ export async function renderTrip(root, tripId, signal) {
       const before = new Map(allItems(trip).map((it) => [itemKey(it), `${it.start}|${it.end}|${it.status}`]));
       const next = await call();
       if (signal.aborted) return false;
+      if (trip.trip_id !== next.trip_id) {
+        remember(next.trip_id,next.title);
+        history.replaceState(null,'','#/trip/'+encodeURIComponent(next.trip_id));
+      }
       trip = next;
+      if (next.feasible===false) toast(next.reason||'未找到可行调整，请查看行程体检');
       view = trip;
       variant = null;
       railOpen = null;

@@ -221,7 +221,7 @@ class Assets:
                 return None
         return f
 
-    def photo(self, url, ratio=(4, 3), width_px=1200):
+    def photo(self, url, ratio=(4, 3), width_px=900):
         """Download and center-crop to a fixed ratio so images never distort or overflow."""
         f = self._get(url)
         if not f or Image is None:
@@ -231,7 +231,7 @@ class Assets:
             try:
                 im = Image.open(f).convert("RGB")
                 im = ImageOps.fit(im, (width_px, int(width_px * ratio[1] / ratio[0])), Image.LANCZOS)
-                im.save(out, quality=86)
+                im.save(out, quality=78, optimize=True)
             except Exception:
                 return None
         return out

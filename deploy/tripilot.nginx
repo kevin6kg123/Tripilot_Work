@@ -1,0 +1,55 @@
+location = /Tripilot { return 302 /Tripilot/; }
+location = /Tripilot/app { return 302 /Tripilot/app/; }
+location = /Tripilot/media/Tripilot.pdf {
+    alias /srv/tripilot/media/Tripilot.pdf;
+    add_header Content-Disposition 'attachment; filename="Tripilot.pdf"';
+    add_header Cache-Control "no-cache";
+}
+location = /Tripilot/media/Tripilot.mp4 { alias /srv/tripilot/media/Tripilot.mp4; }
+location = /Tripilot/mcp {
+    client_max_body_size 32k;
+    limit_req zone=tp_mcp burst=12 nodelay;
+    limit_req_status 429;
+    proxy_pass http://127.0.0.1:8766/mcp;
+    proxy_set_header Host $host;
+    proxy_buffering off;
+    proxy_http_version 1.1;
+}
+location ^~ /Tripilot/_AMapService/ {
+    limit_req zone=tp_map burst=40 nodelay;
+    limit_req_status 429;
+    include /etc/nginx/tripilot-amap.inc;
+    proxy_ssl_server_name on;
+    proxy_ssl_verify on;
+    proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+    proxy_set_header Cookie "";
+    proxy_set_header Authorization "";
+    proxy_pass https://restapi.amap.com/;
+    location ^~ /Tripilot/_AMapService/v4/map/styles {
+        proxy_pass https://webapi.amap.com/v4/map/styles;
+    }
+}
+location ^~ /Tripilot/app/assets/ {
+    alias /srv/tripilot/current/frontend/assets/;
+    expires 1d;
+}
+location ^~ /Tripilot/app/ {
+    gzip on;
+    gzip_min_length 900;
+    gzip_types application/json text/css application/javascript text/javascript;
+    client_max_body_size 24k;
+    limit_req zone=tp_write burst=3 nodelay;
+    limit_req zone=tp_global burst=5 nodelay;
+    limit_req zone=tp_read burst=60 nodelay;
+    limit_req_status 429;
+    proxy_pass http://127.0.0.1:8765/;
+    proxy_set_header Host $host;
+    proxy_set_header Cookie "";
+    proxy_set_header Authorization "";
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_read_timeout 300s;
+    send_timeout 300s;
+    add_header Referrer-Policy strict-origin-when-cross-origin;
+    add_header X-Content-Type-Options nosniff;
+    add_header Cache-Control "no-store";
+}

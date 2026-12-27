@@ -1,26 +1,35 @@
-# Tripilot · 旅行规划与核验助手
+# Tripilot · 从出门到回家的旅行助手
 
-Tripilot 把一句自然语言旅行需求变成「从家门到家门」可以直接照着执行的行程：用高德真实路网计算交通，在营业时间、用餐时段、车票、最晚到家等约束下优化顺序，九个确定性核验器逐项体检并自动修复，交互地图展示，旅途中可一键重规划，还能导出旅行手册（DOCX）和日历（ICS）。
+[作品主页](https://www.geolearn.help/Tripilot/) · [下载方案 PDF](https://www.geolearn.help/Tripilot/media/Tripilot.pdf?v=1228) · [打开工作台](https://www.geolearn.help/Tripilot/app/) · [视频演示](https://www.geolearn.help/Tripilot/media/Tripilot.mp4?v=1228)
 
-## 功能截图
+![Tripilot 首页](docs/screens/web/home.png)
 
-| 首页 | 行程页 |
-|---|---|
-| ![首页](docs/screens/desktop-home.png) | ![行程](docs/screens/desktop-trip.png) |
+想在沙面多拍半小时，晚上九点还赶得回琶洲吗？Tripilot 把高德地图、逐站时间表和返程期限放在同一张工作台上。拖动黄色手柄或使用方向键，先看对到家时间的影响，再确认重排后面的行程。
 
-| 行程体检 | 方案对比 |
-|---|---|
-| ![体检](docs/screens/desktop-harness.png) | ![对比](docs/screens/desktop-compare.png) |
+## 先试一份行程
 
-| 拍照指南（桌面） | 拍照姿势（手机） |
-|---|---|
-| ![拍照指南](docs/screens/f3-desktop-guide.png) | ![拍照姿势](docs/screens/f3-mobile-guide-poses.png) |
+| 历史案例 | 推荐操作 |
+| --- | --- |
+| [广州一日游](https://www.geolearn.help/Tripilot/app/#/trip/demo-guangzhou-1day) | 打开运行图，延长停留时间，再看回家余量 |
+| [广深两天一夜](https://www.geolearn.help/Tripilot/app/#/trip/demo-gz-sz-2day) | 按天查看酒店、车次和接驳，比较不同排法 |
+| [粘贴攻略体检](https://www.geolearn.help/Tripilot/app/#/trip/demo-audit) | 展开体检明细，查看路线冲突与修复记录 |
 
-| 出行模式（手机） | 打卡与导出 |
-|---|---|
-| ![出行](docs/screens/mobile-go.png) | ![打卡](docs/screens/f3-checkins-export.png) |
+示例的首次调整会另存行程。任务中心只在当前浏览器保存入口。在线规划会将文本交给服务端解析，避免填写证件号码和联系方式。行程链接可以打开对应内容，请勿公开私人行程。
 
-更多截图见 `docs/screens/`（桌面、手机、行程修复、导出等）。
+![高德地图与时间表](docs/screens/web/trip.png)
+
+| 任务监控 | 近期天气 |
+| --- | --- |
+| ![任务分解](docs/screens/web/monitor.png) | ![通过高德 MCP 加载预报](docs/screens/web/weather.png) |
+
+**随身文件**　在「行程文件」导出 HTML、Word 或日历。HTML 单文件支持离线展开站点、打印和返程试算。导航与重新规划需要联网。
+
+## MCP 与 Skill
+
+- **使用高德工具**　工作台的「近期天气」调用[高德官方 MCP](https://developer.amap.com/api/mcp-server/gettingstarted) 的 `maps_weather`，路线仍使用高德 Web 服务。
+- **接入 Tripilot**　将 [mcp.json](skills/tripilot/mcp.json) 中的 Streamable HTTP 地址添加至兼容客户端。可使用 `trip_examples`、`trip_itinerary`、`check_return`。仅提供历史案例与返程试算，不开放访客行程。
+- **旅行 Skill**　查看 [SKILL.md](skills/tripilot/SKILL.md) 中的工具选择与交付流程。本项目为独立应用，未在千舆官方上架。
+- **本地 MCP 服务**　安装 `python -m pip install -r requirements-mcp.txt`，在仓库根目录执行 `python -m backend.app.bridge`。客户端连接 `http://127.0.0.1:8766/mcp`，示例中的交互链接默认指向公开站点。
 
 ## 架构
 
@@ -31,9 +40,9 @@ Tripilot 把一句自然语言旅行需求变成「从家门到家门」可以�
   → candidates.py    候选池：必去点 + 按偏好检索的 POI + 餐厅 + 车站 + 酒店（均经高德核验）
   → matrix.py        非对称交通矩阵：步行 / 公交 / 驾车真实路径，磁盘缓存
   → optimizer/       带时间窗的定向越野（TOPTW）：标号 DP 精确求解 + 束搜索 + 2-opt，输出 4 套方案
-  → harness/         9 个确定性核验器 → 自动修复 → 最多 3 轮，输出 PASS / WARNING / FAIL
+  → harness/         9 个确定性核验器 → 自动修复 → 最多 3 轮，输出 PASS / WARNING / FAIL / UNKNOWN
   → TripPlan JSON    （协议见 docs/CONTRACT.md）
-  → 前端（静态 ES modules，由后端托管）/ publisher（DOCX 旅行手册、ICS 日历）
+  → 前端（静态 ES modules，由后端托管）/ publisher（DOCX 旅行手册、ICS 日历），浏览器生成离线 HTML
 ```
 
 - 后端：Python 3.11 + FastAPI，入口 `python -m backend.app.main`，默认 http://127.0.0.1:8765

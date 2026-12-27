@@ -1,5 +1,7 @@
 """Rebuild just the unexecuted suffix and audit the complete resulting trip."""
 from copy import deepcopy
+from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 
 from .common import (VISITS, active, day_windows, days_of, endpoint, fits, frozen, iso, leg_minutes,
                      meals_for, metrics, minute, must_ids, required_slack)
@@ -8,23 +10,25 @@ from .solver import VARIANTS, solve_one
 
 def materialize(places, ids, depart, routes, existing=None):
     """Take a static directed snapshot for DP. The audit checks actual departures."""
-    matrix = {}
-    for a in sorted(ids):
-        for b in sorted(ids):
-            if a == b:
-                continue
-            key = f"{a}|{b}"
-            leg = routes.get(places, a, b, None, depart) or (existing or {}).get(key)
-            if leg:
-                matrix[key] = leg
-    return matrix
+    def lookup(pair):
+        a, b = pair
+        key = f"{a}|{b}"
+        leg = routes.get(places, a, b, None, depart) or (existing or {}).get(key)
+        return key, leg
+
+    pairs = [(a,b) for a in sorted(ids) for b in sorted(ids) if a != b]
+    # Each directed pair has a distinct memo key. Preserve traveler count and per-trip logging.
+    context = copy_context()
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        results = workers.map(lambda p: context.copy().run(lookup,p), pairs)
+        return {key:leg for key,leg in results if leg}
 
 
 def describe(event, target, places):
     name = places.get((target or {}).get("place_id"), {}).get("name", "")
     mins = event.get("minutes", 0)
     return {"delay": f"因晚到 {mins} 分钟", "skip": f"跳过 {name}",
-            "extend": f"在 {name} 延长 {mins} 分钟", "add": f"新增 {name}",
+            "extend": f"在 {name} {'延长' if mins >= 0 else '缩短'} {abs(mins)} 分钟", "add": f"新增 {name}",
             "done": f"已完成 {name}", "return_now": "立即返程"}[event["type"]]
 
 
@@ -53,7 +57,7 @@ def replan(plan: dict, event: dict, now: str, matrix_fn) -> dict:
 
     if not items or not request.get("latest_home"):
         return reject("缺少当前位置或返程期限")
-    if kind not in ("delay", "skip", "extend", "add", "return_now", "done") or minutes < 0:
+    if kind not in ("delay", "skip", "extend", "add", "return_now", "done") or (minutes < 0 and kind != "extend") or abs(minutes) > 1440:
         return reject("事件类型或时长无效")
     if kind in ("skip", "extend", "done"):
         if not target:
@@ -78,6 +82,8 @@ def replan(plan: dict, event: dict, now: str, matrix_fn) -> dict:
             continue
         a, b = minute(item["start"]), minute(item["end"])
         if item is target and kind == "extend":
+            if b + minutes <= a or (minutes < 0 and b + minutes < time):
+                return reject("缩短后停留时间无效或早于当前时刻")
             b += minutes
             item["end"] = iso(b)
             item["extended"] = True

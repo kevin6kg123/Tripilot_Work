@@ -47,7 +47,19 @@ async function shrink(file) {
   return blob;
 }
 
+export async function copyCheckins(from,to){
+  const original=records(from);
+  for(const [key,row] of Object.entries(original)){
+    if(row.photo){
+      const photo=await readPhoto(from+'|'+key);
+      row.photo=!!photo && await savePhoto(to+'|'+key,photo);
+    }
+  }
+  store.set(recordsKey(to),original);
+}
+
 export function offsetText(doneAt, planned) {
+  if (doneAt.slice(0,10)!==planned.slice(0,10)) return '非行程当天打卡，不比较时差';
   const diff = minutesBetween(planned, doneAt);
   if (!Number.isFinite(diff)) return '';
   const text = diff === 0 ? '和计划时间一致' : `比计划${diff < 0 ? '早' : '晚'} ${duration(Math.abs(diff))}`;
